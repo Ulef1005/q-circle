@@ -1,0 +1,18 @@
+
+/* labels: one table per group (as compare); on phones each row stacks with its labels */
+.l-tab{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px;line-height:22px}
+.l-tab th,.l-tab td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:var(--qc-rule) solid var(--tw-divider-strong)}
+.l-tab thead th{font:700 13px var(--tw-font-alt);color:var(--tw-text-muted);border-bottom:var(--qc-stroke) solid var(--tw-divider-strong)}
+.l-tab tbody th{width:22%;font-weight:400}
+.l-tab tbody th .qc-tag{margin:0 4px 4px 0}
+.l-side{padding:24px 16px}
+@media (min-width:1001px){.l-side{border-right:var(--qc-stroke) solid var(--tw-divider-strong)}}
+.l-side h2{font-size:var(--tw-fs-h1);line-height:var(--tw-lh-h1)}
+@media (max-width:600px){
+ .l-side{border-bottom:var(--qc-stroke) solid var(--tw-divider-strong)}
+ .l-tab thead{display:none}
+ .l-tab,.l-tab tbody,.l-tab tr,.l-tab th,.l-tab td,.l-tab tbody th{display:block;width:auto}
+ .l-tab tr{padding:10px 0;border-bottom:var(--qc-rule) solid var(--tw-divider-strong)}
+ .l-tab th,.l-tab td,.l-tab tbody th{border:0;padding:2px 0}
+ .l-tab td::before{content:attr(data-l);display:block;font:700 13px var(--tw-font-alt);color:var(--tw-text-muted);margin-top:6px}
+}

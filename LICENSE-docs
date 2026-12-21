@@ -1,0 +1,15 @@
+Copyright (c) 2026 Ulf Weihbold
+
+The text in this repository (CLAUDE.md, wiki/, standard/, roles/, the website's
+text and every README) is licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0).
+
+You are free to share and adapt it for any purpose, even commercially, as long
+as you give appropriate credit ("q-circle by Ulf Weihbold", with a link to the
+repository), provide a link to the licence, and indicate if changes were made.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+Code in this repository (skills/, scripts/, template/ and the website's code)
+is licensed separately under the MIT License, see LICENSE.

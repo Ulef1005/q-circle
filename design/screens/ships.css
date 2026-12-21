@@ -1,0 +1,7 @@
+
+/* what ships: items as CO09 rows with the stations that use them */
+.k-list.qc-dl{grid-template-columns:200px 1fr}
+.k-list dt code{font-size:14px}
+.k-at{display:block;margin-top:4px;font-size:14px;color:var(--tw-text-muted)}
+.k-lab{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:600px){.k-list.qc-dl{grid-template-columns:1fr}}

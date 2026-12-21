@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>__APP_TITLE__</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('__APP_SLUG__-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.classList.add('tw-' + theme);
+    } catch (_) {}
+  </script>
+  <link rel="apple-touch-icon" href="/design/app-icon/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/design/tokens/tokens.css">
+  <link rel="stylesheet" href="/design/tokens/__APP_SLUG__-tokens.css">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body><div id="app"></div><noscript>Enable JavaScript to use __APP_TITLE__.</noscript></body>
+</html>

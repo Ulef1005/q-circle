@@ -1,0 +1,87 @@
+# The model chains of scripts/reviewer-chain.py (read-only code review) and scripts/coder-chain.py (code drafts as a
+# diff). This file is the only place that names models, providers and their order: change a model, a step's place or
+# switch a step off here and the next call picks it up, no script change.
+#
+# Where it is read from: $MODEL_CHAINS if set, else this file. A broken file stops the script with a message that
+# names the problem; nothing falls back silently to another order.
+#
+# Step fields:
+#   name     what the report prints for the step
+#   runner   claude   = headless `claude -p` (Claude subscription, or an OpenRouter model through `claude --bare`)
+#            opencode = the OpenCode CLI (for example on an OpenRouter model)
+#   model    the id the runner is given. A Claude model is a plain id such as claude-haiku-5-5. An OpenRouter model is
+#            openrouter/<vendor>/<model>; a trailing #low, #medium, #high, #xhigh or #max sets the effort
+#   family   the model family of the step (gemini, deepseek, claude, gpt, tencent, amazon). An author of that family
+#            is never reviewed by it: pass the author's family with `reviewer-chain.py --author`
+#   flags    extra arguments for the review script, for example ["--effort", "xhigh"] with the runner claude.
+#            opencode has no such option: there the effort is part of the model id (optional)
+#   key      where the step's provider key comes from, for OpenRouter models: env:NAME, file:PATH or a reference
+#            your password manager understands (see scripts/secret.py). Never the key itself (optional)
+#   enabled  false switches the step off without deleting it (optional)
+#
+# Order = order in this file. The first step that gives a usable answer wins; a step that fails (usage limit, error,
+# time limit, empty answer) hands over to the next one.
+
+version = 1
+
+# Code review. Claude first; a Claude step is skipped when the author was a Claude model.
+[[review]]
+name = "Claude Sonnet, medium effort"
+runner = "claude"
+model = "claude-sonnet-5-6"
+family = "claude"
+flags = ["--effort", "medium"]
+
+[[review]]
+name = "Claude Haiku, max effort"
+runner = "claude"
+model = "claude-haiku-5-5"
+family = "claude"
+flags = ["--effort", "max"]
+
+# A model of another family through OpenRouter, so Claude-written code still gets an independent review. The code goes
+# to OpenRouter and the host it picks. Without the key the step fails with a message and the chain goes on.
+[[review]]
+name = "OpenRouter model through claude"
+runner = "claude"
+model = "openrouter/tencent/hy4"
+family = "tencent"
+key = "env:OPENROUTER_API_KEY"
+
+# The same through OpenCode. Switch it on after you copied scripts/opencode-reviewer.md.example to
+# ~/.config/opencode/agents/reviewer.md.
+[[review]]
+name = "OpenRouter model through OpenCode"
+runner = "opencode"
+model = "openrouter/tencent/hy4"
+family = "tencent"
+key = "env:OPENROUTER_API_KEY"
+enabled = false
+
+# Code drafts. The coder gets the same choices.
+[[draft]]
+name = "OpenRouter model"
+runner = "opencode"
+model = "openrouter/tencent/hy4"
+family = "tencent"
+key = "env:OPENROUTER_API_KEY"
+
+[[draft]]
+name = "OpenRouter model through claude"
+runner = "claude"
+model = "openrouter/tencent/hy4"
+family = "tencent"
+key = "env:OPENROUTER_API_KEY"
+
+# Last: Claude on your own subscription, so the coder also works without any provider key. The draft is then Claude's, and
+# its review needs a model of another family.
+[[draft]]
+name = "Claude Sonnet, your own login"
+runner = "claude"
+model = "claude-sonnet-5-6"
+family = "claude"
+
+# The model of the coder subagent itself: the session starts it with this model (`coder-chain.py --agent-model`).
+# One of sonnet, opus, haiku, fable.
+[coder_agent]
+model = "haiku"

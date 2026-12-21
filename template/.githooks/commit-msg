@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# The user-docs check (q-circle standard, Repo & checks). Enabled by: git config core.hooksPath .githooks
+# The app's own Python when it is set up: the check needs 3.11 or newer, and a system python3 can be older.
+root=$(git rev-parse --show-toplevel)
+python=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.venv/bin/python
+[[ -x $python ]] || python=python3
+exec "$python" "$root/scripts/check_docs.py" commit-msg "$1"

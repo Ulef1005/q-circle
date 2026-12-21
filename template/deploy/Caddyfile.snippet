@@ -1,0 +1,9 @@
+# For Caddy, which also gets the HTTPS certificates. Replace example.com by your domain.
+# Who can reach the two addresses is your decision: your own network, a VPN, or everyone.
+__APP_SLUG__.example.com {
+	reverse_proxy 127.0.0.1:__APP_PORT__
+}
+
+__APP_SLUG__-test.example.com {
+	reverse_proxy 127.0.0.1:__APP_TEST_PORT__
+}

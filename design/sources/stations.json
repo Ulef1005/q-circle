@@ -1,0 +1,401 @@
+{
+ "S": [
+  {
+   "z": 0,
+   "t": "Idea arrives",
+   "w": "The maintainer, an outside user, a session",
+   "r": [
+    "you",
+    "wa",
+    "auto"
+   ],
+   "s": "new",
+   "d": "Every idea goes into the wiki: the wiki-agent files it as one page, with the maintainer's words and links. It becomes an issue as soon as it is saved: in the app's repo, or in the q-circle repo while the app does not exist yet. The page and the issue link to each other. A session that hears an idea hands it to the wiki-agent with the maintainer's words. Outside users file through an app's issue templates.",
+   "l": [
+    "enhancement",
+    "needs-triage"
+   ],
+   "src": "standard/planning.md § Ideas",
+   "sb": "The maintainer, an outside user or any session, whenever an idea comes up",
+   "dw": "The idea has its wiki page and its issue, labelled needs-triage, and the two link to each other"
+  },
+  {
+   "z": 0,
+   "t": "Competitive research",
+   "w": "marketing owns, product adds gaps and jobs",
+   "r": [
+    "marketing",
+    "product"
+   ],
+   "s": "new",
+   "d": "Marketing keeps marketing-<app>-competitive.md (short form required before positioning). Product adds a Gaps and jobs section to it.",
+   "l": [],
+   "src": "roles/product.md § How Product Works, step 1; roles/marketing.md",
+   "sb": "Marketing, before an app's positioning is written",
+   "dw": "The competitive page exists in short form, with product's Gaps and jobs section"
+  },
+  {
+   "z": 0,
+   "t": "Personas with use cases",
+   "w": "product, 1 to 3 per app, with evidence",
+   "r": [
+    "product",
+    "you"
+   ],
+   "s": "new",
+   "d": "product-<app>-personas.md: each persona has a role name (no personal name), its use cases, and names its evidence (outside request, forum thread, real user, the maintainer's own use). Without evidence it is marked an assumption. The maintainer approves each persona. Go deeper, not broader.",
+   "l": [],
+   "src": "roles/product.md § How Product Works, step 2; § Documents",
+   "sb": "Product, after the competitive research",
+   "dw": "One to three personas, each with use cases and evidence or marked an assumption, each approved by the maintainer"
+  },
+  {
+   "z": 1,
+   "t": "Issue filed",
+   "w": "enhancement or bug template",
+   "r": [
+    "app",
+    "product",
+    "auto"
+   ],
+   "s": "ok",
+   "d": "Markdown templates with a filer part and a maintainer part. The issue is the spec: no PRDs. A work item is filed in the milestone that can close it. An idea has its issue already: it gets a milestone when product plans it.",
+   "l": [
+    "enhancement or bug",
+    "needs-triage"
+   ],
+   "src": "standard/planning.md § Issues",
+   "sb": "Product, the app session or an outside user, from a use case or a bug",
+   "dw": "The template is filled and the issue is labelled needs-triage. It sits in the milestone that can close it, or it is an idea that product has not planned yet"
+  },
+  {
+   "z": 1,
+   "t": "Triage",
+   "w": "type, duplicate, personal data",
+   "r": [
+    "app",
+    "product"
+   ],
+   "s": "ok",
+   "d": "The session working on the app triages: needs-info waits on the filer (closed after 30 days), possible-duplicate goes to the maintainer, otherwise triaged and the maintainer part is filled.",
+   "l": [
+    "triaged",
+    "needs-info",
+    "possible-duplicate"
+   ],
+   "src": "standard/planning.md § How an Issue Moves",
+   "sb": "The app session, on each needs-triage issue",
+   "dw": "The issue is triaged with its maintainer part filled, or waits as needs-info or possible-duplicate"
+  },
+  {
+   "z": 1,
+   "t": "Milestone definition",
+   "w": "function milestone, use cases only",
+   "r": [
+    "product"
+   ],
+   "s": "new",
+   "d": "Function milestone by default, personas in the Goal line; a persona milestone only with no new foundation. Description opens with Goal, Order, Why <position>. Light deck and a gate issue with only the goal check and 'every use case demonstrated'. Parked milestones (On request and housekeeping, Bugs) need neither.",
+   "l": [
+    "value: high|medium|low"
+   ],
+   "src": "standard/planning.md § Setting Up a Milestone",
+   "sb": "Product, when use cases are grouped into the next milestone",
+   "dw": "The description opens with Goal, Order and Why; the light deck and the gate issue exist"
+  },
+  {
+   "z": 2,
+   "t": "Candidate for the maintainer",
+   "w": "Decisions written out",
+   "r": [
+    "app",
+    "product"
+   ],
+   "s": "ok",
+   "d": "A fleshed-out enhancement with its Decisions waits for the maintainer. It is assigned to them while it waits.",
+   "l": [
+    "candidate",
+    "assignee: maintainer"
+   ],
+   "src": "standard/planning.md § How an Issue Moves",
+   "sb": "The app session or product, once an enhancement has its Decisions written out",
+   "dw": "Labelled candidate and assigned to the maintainer"
+  },
+  {
+   "z": 2,
+   "t": "The maintainer decides",
+   "w": "scope, Decisions, milestone order",
+   "r": [
+    "you"
+   ],
+   "s": "ok",
+   "d": "The maintainer approves scope and Decisions and decides which milestones exist and their order. Product records their words in its decision log and changes GitHub. With ui-design, frames are approved in a review artifact first.",
+   "l": [
+    "approved",
+    "ui-design (if new frames)"
+   ],
+   "src": "standard/planning.md § Who Decides",
+   "sb": "The maintainer, on a candidate or a milestone order",
+   "dw": "Labelled approved, with the maintainer's words in product's decision log"
+  },
+  {
+   "z": 3,
+   "t": "Design frames",
+   "w": "only milestones with new screens",
+   "r": [
+    "design",
+    "you"
+   ],
+   "s": "ok",
+   "d": "When a milestone needs new or changed screens, product briefs the design role in writing. Design pitches directions and builds the frames with the design-builder skill. The maintainer approves light mode, one mobile and one desktop view per screen, in writing in a review artifact. Approved frames go to the app repo's design folder; the app session builds from them.",
+   "l": [
+    "ui-design"
+   ],
+   "src": "roles/design.md; standard/identity-design.md",
+   "sb": "Product, when a milestone needs new or changed screens",
+   "dw": "The maintainer approved the frames in writing and they are in the app repo's design folder"
+  },
+  {
+   "z": 3,
+   "t": "Milestone planning",
+   "w": "risk first, in waves",
+   "r": [
+    "product",
+    "architect"
+   ],
+   "s": "new",
+   "d": "When building starts: POC or spike on the hardest unknown, then foundations, then use cases from easy to hard. The whole first wave plus the shared foundations is sliced and cold-read across issues before any code. Gate checks completed.",
+   "l": [],
+   "src": "standard/planning.md § Building a Milestone",
+   "sb": "Product and the architect, when building a milestone starts",
+   "dw": "The first wave and the shared foundations are sliced and cold-read, and the gate checks are complete"
+  },
+  {
+   "z": 3,
+   "t": "Slicing",
+   "w": "issue-slicer skill",
+   "r": [
+    "architect",
+    "product",
+    "auto"
+   ],
+   "s": "new",
+   "d": "Only issues in the milestone being built. Architect checks the use case against the code at a named main commit, defines the target state and cuts slices with done checks. A fresh Sonnet cold read checks them; product accepts. The status moves approved → sliced, which means build it: the maintainer's go is the milestone order they set, so no further go is needed.",
+   "l": [
+    "sliced (status)",
+    "effort: S|M|L",
+    "agent-buildable (5 criteria)"
+   ],
+   "src": ".claude/skills/issue-slicer/SKILL.md",
+   "sb": "The architect, for each issue in the milestone being built",
+   "dw": "Product accepted the slices; the status is sliced and the effort label is set"
+  },
+  {
+   "z": 4,
+   "t": "Autonomous build",
+   "w": "agent-buildable issues",
+   "r": [
+    "app",
+    "auto"
+   ],
+   "s": "new",
+   "d": "Once it is sliced, the app session dispatches it: one headless coder subagent per issue, each in its own task worktree, code from coder-chain.py. Issues sharing no files run in parallel and land one at a time. The app session reviews, gates, tests and lands the PR. A subagent whose slices don't fit the code hands the issue back.",
+   "l": [
+    "in-progress"
+   ],
+   "src": "standard/planning.md § Building a Milestone",
+   "sb": "The app session, for each sliced issue marked agent-buildable",
+   "dw": "A pull request with tests is open, or the issue is handed back"
+  },
+  {
+   "z": 4,
+   "t": "App session build",
+   "w": "coder subagent via coder-chain",
+   "r": [
+    "app"
+   ],
+   "s": "ok",
+   "d": "The app session takes code from the coder subagent, which gets it from coder-chain.py; a small change (about 10 tool calls, nothing gated) it writes itself. Task worktree, path-limited commits.",
+   "l": [
+    "in-progress",
+    "build task slug in a comment"
+   ],
+   "src": "roles/app-session.md",
+   "sb": "The app session, for a sliced issue it builds itself",
+   "dw": "The change is committed in its task worktree and the land tier passes"
+  },
+  {
+   "z": 4,
+   "t": "Use case proved wrong",
+   "w": "loop back to product",
+   "r": [
+    "app",
+    "product"
+   ],
+   "s": "new",
+   "d": "The builder stops the slice and comments on the issue. Product decides: re-slice, cut scope (recorded on the issue) or move the issue, and logs it.",
+   "l": [],
+   "src": "standard/planning.md § Building a Milestone",
+   "sb": "The builder, when a slice does not fit the code or the use case",
+   "dw": "Product decided to re-slice, cut scope or move the issue, and logged it"
+  },
+  {
+   "z": 4,
+   "t": "Review",
+   "w": "reviewer-chain, background job",
+   "r": [
+    "app",
+    "auto"
+   ],
+   "s": "ok",
+   "d": "scripts/reviewer-chain.py, never in the foreground; a reviewer of the author's model family is skipped. Findings are verified against the code. Design-only rounds stop after 2, at most 4 in all. Small changes: self-review with a trailer.",
+   "l": [],
+   "src": "standard/coding-delegation.md; standard/app-development-guideline.md",
+   "sb": "The app session, before every land, as a background job",
+   "dw": "Every finding is verified, then fixed or rejected; at most four rounds"
+  },
+  {
+   "z": 4,
+   "t": "Pull request and gate",
+   "w": "check.sh tiers, merge on green",
+   "r": [
+    "app",
+    "auto"
+   ],
+   "s": "ok",
+   "d": "Every code change lands by PR. Gate tiers: commit (5 s), land on the Mac (30 s), ci on GitHub. The session merges its own PR through gh-bot.py only on a green check. Docs change with the feature or carry a Docs: none trailer.",
+   "l": [],
+   "src": "standard/github.md § Pull Requests and Landings; standard/test-standard.md",
+   "sb": "The app session, once the review is done",
+   "dw": "The pull request is merged on a green check"
+  },
+  {
+   "z": 5,
+   "t": "Deploy to test",
+   "w": "same commit later goes to prod",
+   "r": [
+    "app"
+   ],
+   "s": "ok",
+   "d": "Every change goes to test first. While the deploy is pending the issue is to-verify. Enhancements post screenshots to the issue.",
+   "l": [
+    "to-verify"
+   ],
+   "src": "standard/deploy-monitoring.md § Flow",
+   "sb": "The app session, after the merge",
+   "dw": "The change runs on test; an enhancement has screenshots on its issue"
+  },
+  {
+   "z": 5,
+   "t": "Close the issue",
+   "w": "implemented note, prod comment",
+   "r": [
+    "app"
+   ],
+   "s": "new",
+   "d": "Closed once deployed to test, without waiting for the maintainer: what was built, the test that covers it, 'deployed to test at <sha>'. After each prod promote, the promoting session adds 'Deployed to prod, tag prod-<sha>' to every issue closed since the previous prod tag.",
+   "l": [
+    "closed"
+   ],
+   "src": "standard/planning.md § How an Issue Moves",
+   "sb": "The app session, once the change runs on test",
+   "dw": "Closed with what was built, its test and the test commit"
+  },
+  {
+   "z": 5,
+   "t": "Promote to prod",
+   "w": "The maintainer approves on test",
+   "r": [
+    "you",
+    "app"
+   ],
+   "s": "ok",
+   "d": "The maintainer approves on test; promote.sh moves the same commit and tags prod-<sha>. Migrations are rehearsed on a fresh prod copy. Some apps hold a standing prod permission; others need the maintainer's yes each time.",
+   "l": [
+    "prod-<sha> tag"
+   ],
+   "src": "standard/deploy-monitoring.md § Flow",
+   "sb": "The maintainer, after checking on test, or the app session under a standing permission",
+   "dw": "The same commit runs on prod, tagged prod-<sha>, and the closed issues say so"
+  },
+  {
+   "z": 5,
+   "t": "Did it do its job?",
+   "w": "product, at the milestone gate",
+   "r": [
+    "product"
+   ],
+   "s": "new",
+   "d": "Milestone close-out: whole-module review, the deck becomes the status report, the gate closes, standard candidates go to the wiki-agent. The Goal line names one check (a count, a use, a user's word); at the gate product records it as met, not met or too early. Not met becomes an issue in the plan, so the loop starts again.",
+   "l": [],
+   "src": "roles/product.md § How Product Works, step 8; standard/planning.md § Closing a Milestone",
+   "sb": "Product, when every issue of the milestone is closed",
+   "dw": "The goal check is recorded as met, not met or too early; not met becomes a new issue"
+  }
+ ],
+ "R": {
+  "you": [
+   "Maintainer",
+   "decides scope, milestone order and prod"
+  ],
+  "product": [
+   "Product",
+   "personas, milestones, labels, acceptance"
+  ],
+  "marketing": [
+   "Marketing",
+   "audience and competitive research"
+  ],
+  "architect": [
+   "Architect",
+   "how it is built; slices issues"
+  ],
+  "app": [
+   "App session",
+   "triage, build, land, deploy"
+  ],
+  "auto": [
+   "Agent / automation",
+   "pollers, subagents, autonomous builds"
+  ],
+  "wa": [
+   "Wiki-agent",
+   "the orchestrator: files ideas, keeps the rules, relays the maintainer's decisions"
+  ],
+  "design": [
+   "Design",
+   "works from a briefing: directions, frames, the brand"
+  ]
+ },
+ "Z": [
+  [
+   "Discover",
+   "Who it is for, what is missing"
+  ],
+  [
+   "Define",
+   "Issue and milestone"
+  ],
+  [
+   "Decide",
+   "The maintainer's yes"
+  ],
+  [
+   "Plan and slice",
+   "Ready to build"
+  ],
+  [
+   "Build and land",
+   "Code, review, merge"
+  ],
+  [
+   "Ship and learn",
+   "Test, prod, close"
+  ]
+ ],
+ "ST": {
+  "ok": "In use",
+  "new": "New 05.12.",
+  "gap": "Gap"
+ }
+}

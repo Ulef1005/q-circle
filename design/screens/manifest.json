@@ -1,0 +1,342 @@
+{
+  "screens": [
+    {
+      "id": "01-labels",
+      "title": "Labels",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "02-skill",
+      "title": "Skill (issue-slicer)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "03-role-advisor",
+      "title": "Role: product as advisor",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "04-role-session",
+      "title": "Role: product as own session",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "05-role-wiki-agent",
+      "title": "Role: wiki-agent (own session only)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "06-loop",
+      "title": "The loop",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "07-station",
+      "title": "Station (Slicing)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "08-gaps",
+      "title": "Gaps",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "09-site-map",
+      "title": "Site map (open menu at 390)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "10-home",
+      "title": "Homepage (build lanes still frame)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "11-loop-walk",
+      "title": "The loop, follow one issue (Slicing current)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "12-basics",
+      "title": "The basics: the wiki the loop runs on",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "13-start",
+      "title": "Get started: the first steps",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "14-story",
+      "title": "How it came about: fourteen problems, fourteen fixes",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "15-compare",
+      "title": "q-circle and superpowers",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "16-ships",
+      "title": "What ships",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "17-labels",
+      "title": "Labels (subpage of What ships)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "18-research",
+      "title": "Research and personas (subpage of the loop)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "19-design",
+      "title": "How design works (subpage of the loop)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "20-testing",
+      "title": "Testing (subpage of The q-circle standard)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "21-run",
+      "title": "Run your app (subpage of The q-circle standard)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "22-standard",
+      "title": "The q-circle standard",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "23-session",
+      "title": "A session, start to stop (subpage of Basics)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "24-roles",
+      "title": "Roles (subpage of Basics)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "25-landing",
+      "title": "How code lands (subpage of the loop)",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    },
+    {
+      "id": "26-not-found",
+      "title": "Page not found",
+      "sizes": [
+        390,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "built": false
+    }
+  ]
+}

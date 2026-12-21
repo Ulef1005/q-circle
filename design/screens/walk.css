@@ -1,0 +1,40 @@
+
+/* the loop, visualised: map beside the walk */
+.w-wrap{display:grid;grid-template-columns:var(--qc-split) 1fr}
+.w-map{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;border-right:var(--qc-stroke) solid var(--tw-divider-strong)}
+.w-map section .qc-row:first-of-type{border-top:0}
+.w-main{min-width:0}
+.w-intro{padding:28px 24px 8px}
+.w-intro h1{font-size:var(--tw-fs-display);line-height:var(--tw-lh-display);margin-bottom:12px}
+.w-intro p{font-size:18px;line-height:27px;max-width:62ch}
+/* CO15 issue card: the example issue, its place in the loop, the labels the station sets */
+.w-card{position:sticky;top:0;z-index:2;margin:16px 24px 8px;border:var(--qc-stroke) solid var(--tw-divider-strong);background:var(--tw-surface);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.w-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.w-h b{font:700 15px var(--tw-font-alt);color:var(--tw-text-muted)}
+.w-t{font-weight:600;font-size:17px;flex:1;min-width:0}
+.w-bar{display:flex;gap:3px;height:28px}
+.w-bar .c{flex:1;background:var(--tw-bg);border:var(--qc-rule) solid var(--tw-divider-strong)}
+.w-bar .c:hover{outline:var(--qc-rule) solid var(--tw-accent);outline-offset:1px}
+.w-bar .c.z{margin-left:7px}
+.w-bar .c.done{background:var(--tw-success)}
+.w-bar .c.now{background:var(--tw-accent)}
+.w-bar .c.wait{background:var(--qc-role-you)}
+.w-f{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--tw-text-2)}
+.w-set,#c-set{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+/* the steps */
+.w-step{scroll-margin-top:190px;margin:0 24px;padding:28px 0 28px 20px;border-left:var(--qc-stroke) solid var(--tw-divider);min-height:52vh}
+.w-step.on{border-left-color:var(--tw-accent)}
+.w-step h2{font-size:var(--tw-fs-h1);line-height:var(--tw-lh-h1);margin:4px 0 8px}
+.w-step .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.w-step .d{max-width:62ch;margin:0 0 16px}
+.w-step:last-child{min-height:70vh}
+.w-next{margin-top:18px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (max-width:600px){
+ .w-wrap{grid-template-columns:1fr}
+ .w-map{display:none}
+ .w-intro{padding:20px 16px 4px}.w-intro h1{font-size:var(--tw-fs-h1);line-height:var(--tw-lh-h1)}
+ .w-card{margin:12px 16px 4px}
+ .w-bar{gap:2px;height:28px}.w-bar .c.z{margin-left:5px}
+ .w-step{margin:0 16px;padding:24px 0 24px 14px}
+}

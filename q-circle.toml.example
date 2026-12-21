@@ -1,0 +1,23 @@
+# q-circle settings. Copy this file to q-circle.toml (it is git-ignored) and fill it in.
+# Every key has a default; scripts/loopconfig.py prints the settings in effect.
+
+[owner]
+name = "the owner"        # how the scripts name the person who decides, in messages
+github = ""               # your GitHub account or organisation, e.g. "your-name"
+
+[repo]
+# This repo's name in scripts/repo-registry.toml. Default: the name of its folder.
+# name = "q-circle"
+
+[paths]
+# The folder that holds this repo and your app repos. Default: the folder this repo is in.
+# workspace = "~/code"
+# worktrees = "{workspace}/_worktrees"     # session and task worktrees
+# reviews = "{workspace}/_reviews"         # review reports
+# state = "{workspace}/_q-circle-state"   # locks and logs that never go into a repo
+
+[secrets]
+# How scripts read a key that is not given as env:NAME or file:PATH. {ref} is the reference.
+# command = ["op", "read", "{ref}"]        # a password manager's CLI
+# command = ["pass", "show", "{ref}"]      # pass
+command = []

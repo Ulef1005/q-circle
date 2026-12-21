@@ -1,0 +1,30 @@
+
+/* basics: the session flow, three bordered steps in a row */
+.b-flow{display:grid;grid-template-columns:repeat(3,1fr);border:var(--qc-stroke) solid var(--tw-divider-strong);background:var(--tw-surface)}
+.b-flow>div{padding:14px 16px;border-right:var(--qc-rule) solid var(--tw-divider-strong)}
+.b-flow>div:last-child{border-right:0}
+.b-flow b{display:block;font:700 13px var(--tw-font-alt);color:var(--tw-text-muted);margin-bottom:4px}
+.b-flow h3{font-size:18px;margin-bottom:6px}
+.b-flow p{font-size:15px;line-height:22px}
+/* basics: when it breaks, a table (four columns); on phones each row stacks with its labels */
+.b-break{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px;line-height:22px}
+.b-break th,.b-break td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:var(--qc-rule) solid var(--tw-divider-strong)}
+.b-break thead th{font:700 13px var(--tw-font-alt);color:var(--tw-text-muted);border-bottom:var(--qc-stroke) solid var(--tw-divider-strong)}
+.b-break tbody th{font-weight:600;width:20%}
+.b-break tr{scroll-margin-top:16px}
+/* basics: words, a detail list (CO09) with a wider term column */
+.b-words.qc-dl{grid-template-columns:200px 1fr;margin:8px 0 14px}
+.b-words dd{display:block;font-size:16px;line-height:24px}
+.b-words dt{scroll-margin-top:16px}
+@media (max-width:600px){
+ .b-break thead{display:none}
+ .b-break,.b-break tbody,.b-break tr,.b-break th,.b-break td{display:block;width:auto}
+ .b-break tr{padding:10px 0;border-bottom:var(--qc-rule) solid var(--tw-divider-strong)}
+ .b-break th,.b-break td,.b-break tbody th{border:0;padding:2px 0;width:auto}
+ .b-break td::before{content:attr(data-l);display:block;font:700 13px var(--tw-font-alt);color:var(--tw-text-muted);margin-top:6px}
+ .b-words.qc-dl{grid-template-columns:1fr}
+ .b-words dt{border-bottom:0;padding-bottom:0}
+ .b-flow{grid-template-columns:1fr}
+ .b-flow>div{border-right:0;border-bottom:var(--qc-rule) solid var(--tw-divider-strong)}
+ .b-flow>div:last-child{border-bottom:0}
+}

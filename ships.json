@@ -1,0 +1,508 @@
+{
+ "about": "Every item q-circle ships, and where it is in the repo. helper_scripts are the scripts in scripts/ that other items call.",
+ "items": [
+  {
+   "id": "app-new",
+   "kind": "skill",
+   "what": "new app: plan, scaffold, adopt",
+   "ships_as": ".claude/skills/app-new/"
+  },
+  {
+   "id": "start-agent",
+   "kind": "skill",
+   "what": "open an app or role session",
+   "ships_as": ".claude/skills/start-agent/"
+  },
+  {
+   "id": "stop-agent",
+   "kind": "skill",
+   "what": "close a session, write the handoff",
+   "ships_as": ".claude/skills/stop-agent/"
+  },
+  {
+   "id": "ask-role",
+   "kind": "skill",
+   "what": "ask a role for advice",
+   "ships_as": ".claude/skills/ask-role/"
+  },
+  {
+   "id": "issue-slicer",
+   "kind": "skill",
+   "what": "slice an issue so it can be built",
+   "ships_as": ".claude/skills/issue-slicer/"
+  },
+  {
+   "id": "design-builder",
+   "kind": "skill",
+   "what": "build an app's design system and skill",
+   "ships_as": ".claude/skills/design-builder/"
+  },
+  {
+   "id": "reviewer-chain",
+   "kind": "skill",
+   "what": "second-opinion review, verify findings",
+   "ships_as": ".claude/skills/reviewer-chain/"
+  },
+  {
+   "id": "coder-chain",
+   "kind": "script",
+   "what": "drafts code through the model chain",
+   "ships_as": "scripts/coder-chain.py"
+  },
+  {
+   "id": "reviewer-chain-py",
+   "kind": "script",
+   "what": "runs the review chain",
+   "ships_as": "scripts/reviewer-chain.py"
+  },
+  {
+   "id": "model-chains",
+   "kind": "script",
+   "what": "models, providers, order",
+   "ships_as": "scripts/model-chains.toml"
+  },
+  {
+   "id": "gh-bot",
+   "kind": "script",
+   "what": "gh as the GitHub App bot",
+   "ships_as": "scripts/gh-bot.py"
+  },
+  {
+   "id": "check",
+   "kind": "script",
+   "what": "the app gate",
+   "ships_as": "template/scripts/check.sh"
+  },
+  {
+   "id": "promote",
+   "kind": "script",
+   "what": "test to prod",
+   "ships_as": "template/deploy/promote.sh"
+  },
+  {
+   "id": "refresh-test",
+   "kind": "script",
+   "what": "fresh test data",
+   "ships_as": "template/deploy/refresh-test-data.sh"
+  },
+  {
+   "id": "app-template",
+   "kind": "template",
+   "what": "the app a new app starts from",
+   "ships_as": "template/"
+  },
+  {
+   "id": "issue-templates",
+   "kind": "template",
+   "what": "issue forms",
+   "ships_as": "template/.github/ISSUE_TEMPLATE/"
+  },
+  {
+   "id": "label-set",
+   "kind": "template",
+   "what": "the labels",
+   "ships_as": "template/.github/labels.json"
+  },
+  {
+   "id": "wiki-agent",
+   "kind": "role",
+   "what": "standing helper session",
+   "ships_as": "roles/wiki-agent.md"
+  },
+  {
+   "id": "product",
+   "kind": "role",
+   "what": "personas, milestones, triage",
+   "ships_as": "roles/product.md"
+  },
+  {
+   "id": "architect",
+   "kind": "role",
+   "what": "plans milestones, slices",
+   "ships_as": "roles/architect.md"
+  },
+  {
+   "id": "marketing",
+   "kind": "role",
+   "what": "competitive research",
+   "ships_as": "roles/marketing.md"
+  },
+  {
+   "id": "design",
+   "kind": "role",
+   "what": "screens and frames",
+   "ships_as": "roles/design.md"
+  },
+  {
+   "id": "app-session",
+   "kind": "role",
+   "what": "builds, lands, deploys",
+   "ships_as": "roles/app-session.md"
+  },
+  {
+   "id": "handoff-read",
+   "kind": "skill",
+   "what": "read a session's handoff with its age",
+   "ships_as": ".claude/skills/handoff-read/"
+  },
+  {
+   "id": "project-start",
+   "kind": "skill",
+   "what": "create a project page",
+   "ships_as": ".claude/skills/project-start/"
+  },
+  {
+   "id": "project-open",
+   "kind": "skill",
+   "what": "open a project page",
+   "ships_as": ".claude/skills/project-open/"
+  },
+  {
+   "id": "project-review",
+   "kind": "skill",
+   "what": "stress-test a project plan",
+   "ships_as": ".claude/skills/project-review/"
+  },
+  {
+   "id": "role-advisor",
+   "kind": "agent",
+   "what": "read-only role advisor for ask-role",
+   "ships_as": ".claude/agents/role-advisor.md"
+  },
+  {
+   "id": "coder",
+   "kind": "agent",
+   "what": "implementation worker",
+   "ships_as": ".claude/agents/coder.md"
+  },
+  {
+   "id": "hooks",
+   "kind": "hook",
+   "what": "the guards and hints Claude Code runs by itself",
+   "ships_as": ".claude/settings.json + scripts/"
+  },
+  {
+   "id": "wiki-contract",
+   "kind": "wiki",
+   "what": "the wiki's operating contract and page shapes",
+   "ships_as": "CLAUDE.md + wiki/"
+  },
+  {
+   "id": "app-development-guideline",
+   "kind": "standard",
+   "what": "how an app is developed",
+   "ships_as": "standard/app-development-guideline.md"
+  },
+  {
+   "id": "app-docs-developer",
+   "kind": "standard",
+   "what": "developer docs rules",
+   "ships_as": "standard/app-docs-developer.md"
+  },
+  {
+   "id": "app-docs-user",
+   "kind": "standard",
+   "what": "user docs rules",
+   "ships_as": "standard/app-docs-user.md"
+  },
+  {
+   "id": "app-docs-screenshots",
+   "kind": "standard",
+   "what": "docs screenshots",
+   "ships_as": "standard/app-docs-screenshots.md"
+  },
+  {
+   "id": "coding-delegation",
+   "kind": "standard",
+   "what": "who writes and reviews code",
+   "ships_as": "standard/coding-delegation.md"
+  },
+  {
+   "id": "app-standard-backup-recovery",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/backup-recovery.md"
+  },
+  {
+   "id": "app-standard-code-refactor",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/code-refactor.md"
+  },
+  {
+   "id": "app-standard-deploy-monitoring",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/deploy-monitoring.md"
+  },
+  {
+   "id": "app-standard-deviations",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/deviations.md"
+  },
+  {
+   "id": "app-standard-github",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/github.md"
+  },
+  {
+   "id": "app-standard-idea-spec",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/idea-spec.md"
+  },
+  {
+   "id": "app-standard-identity-design",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/identity-design.md"
+  },
+  {
+   "id": "app-standard-maintenance",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/maintenance.md"
+  },
+  {
+   "id": "app-standard-marketing",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/marketing.md"
+  },
+  {
+   "id": "app-standard-oss-release",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/oss-release.md"
+  },
+  {
+   "id": "app-standard-planning",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/planning.md"
+  },
+  {
+   "id": "app-standard-repo-checks",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/repo-checks.md"
+  },
+  {
+   "id": "app-standard-seo",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/seo.md"
+  },
+  {
+   "id": "app-standard-stack-data-model",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/stack-data-model.md"
+  },
+  {
+   "id": "app-standard-ux-concept",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/ux-concept.md"
+  },
+  {
+   "id": "app-standard-website",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/website.md"
+  },
+  {
+   "id": "app-standard",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/app-standard.md"
+  },
+  {
+   "id": "test-standard",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/test-standard.md"
+  },
+  {
+   "id": "app-docs-standard",
+   "kind": "standard",
+   "what": "q-circle standard page",
+   "ships_as": "standard/app-docs-standard.md"
+  }
+ ],
+ "helper_scripts": [
+  {
+   "script": "repolib.py",
+   "used_by": [
+    "coding-delegation"
+   ]
+  },
+  {
+   "script": "review_common.py",
+   "used_by": []
+  },
+  {
+   "script": "relations.py",
+   "used_by": [
+    "project-review",
+    "project-start",
+    "wiki-contract"
+   ]
+  },
+  {
+   "script": "opencode-review.py",
+   "used_by": [
+    "coding-delegation"
+   ]
+  },
+  {
+   "script": "gcommit.py",
+   "used_by": [
+    "app-session",
+    "stop-agent"
+   ]
+  },
+  {
+   "script": "clearance.py",
+   "used_by": [
+    "app-session",
+    "coding-delegation",
+    "stop-agent",
+    "wiki-agent"
+   ]
+  },
+  {
+   "script": "app-new.py",
+   "used_by": [
+    "app-development-guideline",
+    "app-new"
+   ]
+  },
+  {
+   "script": "handoff.py",
+   "used_by": [
+    "ask-role",
+    "handoff-read",
+    "project-open",
+    "start-agent",
+    "stop-agent",
+    "wiki-agent",
+    "wiki-contract"
+   ]
+  },
+  {
+   "script": "project-brief.py",
+   "used_by": [
+    "project-open",
+    "start-agent"
+   ]
+  },
+  {
+   "script": "session-worktree.py",
+   "used_by": [
+    "app-session",
+    "coding-delegation",
+    "stop-agent",
+    "wiki-agent"
+   ]
+  },
+  {
+   "script": "model_chain.py",
+   "used_by": [
+    "coder-chain"
+   ]
+  },
+  {
+   "script": "claude-review.py",
+   "used_by": [
+    "model-chains"
+   ]
+  },
+  {
+   "script": "repo-status.py",
+   "used_by": [
+    "app-development-guideline",
+    "app-new",
+    "app-session",
+    "coding-delegation",
+    "stop-agent",
+    "wiki-agent",
+    "wiki-contract"
+   ]
+  },
+  {
+   "script": "commit-guard.py",
+   "used_by": [
+    "app-standard-github",
+    "coding-delegation",
+    "reviewer-chain"
+   ]
+  },
+  {
+   "script": "pre-commit.sh",
+   "used_by": [
+    "stop-agent",
+    "test-standard",
+    "wiki-contract"
+   ]
+  },
+  {
+   "script": "deck-pdf.py",
+   "used_by": [
+    "app-new",
+    "app-standard-planning"
+   ]
+  },
+  {
+   "script": "marketing-tables.py",
+   "used_by": [
+    "app-standard-marketing",
+    "marketing"
+   ]
+  },
+  {
+   "script": "test_gh_bot.py",
+   "used_by": [
+    "test-standard"
+   ]
+  },
+  {
+   "script": "test_session_worktree.py",
+   "used_by": [
+    "coding-delegation"
+   ]
+  },
+  {
+   "script": "file-subissues.py",
+   "used_by": [
+    "issue-slicer"
+   ]
+  },
+  {
+   "script": "red-check.py",
+   "used_by": [
+    "test-standard"
+   ]
+  },
+  {
+   "script": "bar-check.py",
+   "used_by": [
+    "test-standard"
+   ]
+  },
+  {
+   "script": "image-reread-guard.py",
+   "used_by": [
+    "hooks"
+   ]
+  },
+  {
+   "script": "git-output-hint.py",
+   "used_by": [
+    "hooks"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+# Managed repos: the repos your sessions work in. A repo not listed here is "unmanaged" (reported, never blocks).
+# session-worktree.py, repo-status.py, clearance.py and the session-close gate read this file. It ships as
+# repo-registry.toml.example: copy it to scripts/repo-registry.toml and list your own repos.
+#
+#   name         the repo's name; on GitHub it is <owner>/<name>, the owner from q-circle.toml
+#   path         canonical checkout; a relative path is under the workspace folder (session worktrees live elsewhere)
+#   remote       the URL the checkout pushes to (for you; no script reads it)
+#   integration  the branch sessions consolidate onto
+#   checks       optional command run on a session tip before consolidation
+#   group        github-private | github-public: the starting gate for the repo's checks
+#   gate_files   optional further files that control the repo's checks; changes to them want a Gate-Approved trailer
+#   kind         optional "app" enables q-circle standard gates; other values are invalid
+#   test_deploy  optional script that deploys a merged commit to the test host; makes the repo self-service for
+#                clearance.py check-deploy (the session runs the script itself after `clear`)
+#   page         optional app page, wiki/apps/<slug>-app.md (for you; no script reads it)
+
+[[managed]]
+name = "q-circle"
+path = "q-circle"
+integration = "main"
+checks = "bash scripts/check.sh"
+group = "github-private"
+
+# An app repo; uncomment and adapt.
+# [[managed]]
+# name = "reading-list"
+# path = "reading-list"
+# remote = "https://github.com/your-name/reading-list.git"
+# integration = "main"
+# checks = "scripts/check.sh"
+# group = "github-private"
+# gate_files = [".githooks/commit-msg", "scripts/check_docs.py"]
+# kind = "app"
+# test_deploy = "scripts/reading-list-test-deploy.sh"
+# page = "wiki/apps/reading-list-app.md"
+
+[unmanaged]
+# Folders in the workspace that are not repos, or clones you do not manage (reported only, never blocking).
+names = []

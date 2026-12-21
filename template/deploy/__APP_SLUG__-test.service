@@ -1,0 +1,13 @@
+# A user service: copy it to ~/.config/systemd/user/ on the server. %h is the home folder of the user it runs as.
+[Unit]
+Description=__APP_TITLE__ (test)
+
+[Service]
+WorkingDirectory=%h/__APP_SLUG__-test
+ExecStart=%h/__APP_SLUG__-test/.venv/bin/python %h/__APP_SLUG__-test/deploy/with_secrets.py %h/__APP_SLUG__-test/deploy/__APP_SLUG__-test.env.tpl -- %h/__APP_SLUG__-test/.venv/bin/python %h/__APP_SLUG__-test/run.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

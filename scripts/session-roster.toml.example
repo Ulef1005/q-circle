@@ -1,0 +1,28 @@
+# Fixed session names and what each may consolidate into your q-circle repo's main by itself.
+# Copy this file to scripts/session-roster.toml and edit it. One entry per session name; a session that is
+# not listed here, or a branch that touches a path outside its scope, waits for the wiki-agent.
+# scope = repo-relative globs (`*` stays inside one folder, `**` crosses folders).
+# kind: "app" (an app session), "role" (a role session, `<app>-<role>`) or "project" (a project session).
+
+[[session]]
+name = "reading-list"
+kind = "app"
+app = "reading-list"
+github = "your-name/reading-list"      # read by handoff.py state
+checkout = "reading-list"              # the app's own repo; a relative path is under the workspace folder
+scope = [
+  "wiki/handoffs/reading-list-handoff.md", "wiki/handoffs/history/reading-list-handoff-history.md",
+  "wiki/apps/reading-list-app.md", "wiki/apps/history/reading-list-app-history.md",
+  "wiki/projects/reading-list.md", "wiki/projects/history/reading-list-history.md",
+  "wiki/index.md",                      # a new or renamed page changes its line there
+]
+
+[[session]]
+name = "reading-list-marketing"
+kind = "role"
+app = "reading-list"
+role = "marketing"
+scope = [
+  "wiki/handoffs/reading-list-marketing-handoff.md", "wiki/handoffs/history/reading-list-marketing-handoff-history.md",
+  "roles/marketing/reading-list/**",
+]

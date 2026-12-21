@@ -1,0 +1,131 @@
+/* __APP_TITLE__ token layer: the app's colour roles, type families and radii, loaded after the base copy
+   (tokens.css, pinned, never edited). STUB: the design builder fills every value below from the approved brand
+   direction (design/BRAND.md) in step 6; until then the roles repeat the neutral base so the app renders black on
+   white with the template's fonts (declared in web/app.css). Each value has the same name in __APP_SLUG__-tokens.json, kept in step by
+   tests/test_app_tokens.py. A role defined as a reference is repeated in every theme block. */
+
+:root {
+  /* Colour roles, light: the design builder sets the brand values */
+  --tw-bg: #FFFFFF;
+  --tw-surface: #FFFFFF;
+  --tw-surface-2: #F2F2F2;
+  --tw-divider: #D9D9D9;
+  --tw-divider-strong: #8C8C8C;
+  --tw-text: #111111;
+  --tw-text-2: #333333;
+  --tw-text-muted: #595959;
+  --tw-text-faint: #595959;
+  --tw-accent: #111111;
+  --tw-accent-soft: #E6E6E6;
+  --tw-accent-text: #111111;
+  --tw-on-accent: #FFFFFF;
+  --tw-success: #111111;
+  --tw-success-soft: #F2F2F2;
+  --tw-warning: #111111;
+  --tw-warning-soft: #F2F2F2;
+  --tw-danger: #111111;
+  --tw-danger-soft: #F2F2F2;
+  --tw-info: #111111;
+  --tw-info-soft: #F2F2F2;
+  --tw-scrim: rgba(0, 0, 0, 0.40);
+  --tw-viz-ac: #111111;
+  --tw-viz-py: #8C8C8C;
+  --tw-viz-n1: #D9D9D9;
+  --tw-viz-n2: #595959;
+
+  /* Type families and radii: the design builder sets these */
+  --tw-font: 'Inter', -apple-system, system-ui, sans-serif;
+  --tw-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.tw-light) {
+    /* Colour roles, dark */
+    --tw-bg: #111111;
+    --tw-surface: #1A1A1A;
+    --tw-surface-2: #262626;
+    --tw-divider: #333333;
+    --tw-divider-strong: #8C8C8C;
+    --tw-text: #F2F2F2;
+    --tw-text-2: #D9D9D9;
+    --tw-text-muted: #A6A6A6;
+    --tw-text-faint: #A6A6A6;
+    --tw-accent: #F2F2F2;
+    --tw-accent-soft: #333333;
+    --tw-accent-text: #F2F2F2;
+    --tw-on-accent: #111111;
+    --tw-success: #F2F2F2;
+    --tw-success-soft: #262626;
+    --tw-warning: #F2F2F2;
+    --tw-warning-soft: #262626;
+    --tw-danger: #F2F2F2;
+    --tw-danger-soft: #262626;
+    --tw-info: #F2F2F2;
+    --tw-info-soft: #262626;
+    --tw-scrim: rgba(0, 0, 0, 0.55);
+    --tw-viz-ac: #F2F2F2;
+    --tw-viz-py: #8C8C8C;
+    --tw-viz-n1: #333333;
+    --tw-viz-n2: #A6A6A6;
+  }
+}
+
+.tw-dark {
+  /* Colour roles, dark (forced) */
+  --tw-bg: #111111;
+  --tw-surface: #1A1A1A;
+  --tw-surface-2: #262626;
+  --tw-divider: #333333;
+  --tw-divider-strong: #8C8C8C;
+  --tw-text: #F2F2F2;
+  --tw-text-2: #D9D9D9;
+  --tw-text-muted: #A6A6A6;
+  --tw-text-faint: #A6A6A6;
+  --tw-accent: #F2F2F2;
+  --tw-accent-soft: #333333;
+  --tw-accent-text: #F2F2F2;
+  --tw-on-accent: #111111;
+  --tw-success: #F2F2F2;
+  --tw-success-soft: #262626;
+  --tw-warning: #F2F2F2;
+  --tw-warning-soft: #262626;
+  --tw-danger: #F2F2F2;
+  --tw-danger-soft: #262626;
+  --tw-info: #F2F2F2;
+  --tw-info-soft: #262626;
+  --tw-scrim: rgba(0, 0, 0, 0.55);
+  --tw-viz-ac: #F2F2F2;
+  --tw-viz-py: #8C8C8C;
+  --tw-viz-n1: #333333;
+  --tw-viz-n2: #A6A6A6;
+}
+
+.tw-light {
+  /* Colour roles, light (forced) */
+  --tw-bg: #FFFFFF;
+  --tw-surface: #FFFFFF;
+  --tw-surface-2: #F2F2F2;
+  --tw-divider: #D9D9D9;
+  --tw-divider-strong: #8C8C8C;
+  --tw-text: #111111;
+  --tw-text-2: #333333;
+  --tw-text-muted: #595959;
+  --tw-text-faint: #595959;
+  --tw-accent: #111111;
+  --tw-accent-soft: #E6E6E6;
+  --tw-accent-text: #111111;
+  --tw-on-accent: #FFFFFF;
+  --tw-success: #111111;
+  --tw-success-soft: #F2F2F2;
+  --tw-warning: #111111;
+  --tw-warning-soft: #F2F2F2;
+  --tw-danger: #111111;
+  --tw-danger-soft: #F2F2F2;
+  --tw-info: #111111;
+  --tw-info-soft: #F2F2F2;
+  --tw-scrim: rgba(0, 0, 0, 0.40);
+  --tw-viz-ac: #111111;
+  --tw-viz-py: #8C8C8C;
+  --tw-viz-n1: #D9D9D9;
+  --tw-viz-n2: #595959;
+}

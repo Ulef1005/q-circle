@@ -1,0 +1,58 @@
+# Test fixture, not the real chains: the tests of reviewer-chain.py, coder-chain.py and model_chain.py load this copy
+# (through MODEL_CHAINS), so changing a model or the order in scripts/model-chains.toml never breaks them.
+# Review: two Claude steps, then two OpenRouter models of other families. Draft: two opencode steps and one routed
+# claude step. The key is read from the environment variable OPENROUTER_API_KEY, which each test sets itself.
+
+version = 1
+
+[[review]]
+name = "Claude Haiku"
+runner = "claude"
+model = "claude-haiku-5-5"
+family = "claude"
+flags = ["--effort", "max"]
+
+[[review]]
+name = "Claude Sonnet"
+runner = "claude"
+model = "claude-sonnet-5-5"
+family = "claude"
+flags = ["--effort", "high"]
+
+[[review]]
+name = "Tencent model"
+runner = "opencode"
+model = "openrouter/tencent/hy4"
+family = "tencent"
+key = "env:OPENROUTER_API_KEY"
+
+[[review]]
+name = "Amazon model"
+runner = "opencode"
+model = "openrouter/amazon/nova"
+family = "amazon"
+key = "env:OPENROUTER_API_KEY"
+
+[[draft]]
+name = "First draft model"
+runner = "opencode"
+model = "openrouter/tencent/hy4"
+family = "tencent"
+key = "env:OPENROUTER_API_KEY"
+
+[[draft]]
+name = "Second draft model"
+runner = "opencode"
+model = "openrouter/amazon/nova"
+family = "amazon"
+key = "env:OPENROUTER_API_KEY"
+
+[[draft]]
+name = "Routed draft model"
+runner = "claude"
+model = "openrouter/tencent/hy4-flash"
+family = "tencent"
+key = "env:OPENROUTER_API_KEY"
+
+[coder_agent]
+model = "haiku"

@@ -1,0 +1,18 @@
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url('/design/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url('/design/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url('/design/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/design/fonts/geist-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/design/fonts/geist-mono-latin-500-normal.woff2') format('woff2'); }
+* { box-sizing: border-box; }
+body { margin: var(--tw-s-0); background: var(--tw-bg); color: var(--tw-text); font-family: var(--tw-font); font-size: var(--tw-fs-body); line-height: var(--tw-lh-body); }
+main { padding: calc(var(--tw-s-6) + var(--tw-safe-top)) var(--tw-s-6) calc(var(--tw-s-6) + var(--tw-safe-bottom)); }
+h1 { font-size: var(--tw-fs-h1); line-height: var(--tw-lh-h1); }
+nav, form { display: flex; gap: var(--tw-s-3); flex-wrap: wrap; }
+form { flex-direction: column; }
+button, input, select { font: inherit; color: var(--tw-text); background: var(--tw-surface); border: var(--tw-focus-width) solid var(--tw-divider); border-radius: var(--tw-r-1); min-height: var(--tw-hit); padding: var(--tw-s-2) var(--tw-s-3); }
+button { cursor: pointer; }
+button[aria-current='page'] { color: var(--tw-accent-text); border-color: var(--tw-accent); }
+.status { font-family: var(--tw-mono); font-size: var(--tw-fs-small); }
+.status[data-state='synced'] { color: var(--tw-success); }
+.status[data-state='syncing'] { color: var(--tw-info); }
+.status[data-state='offline'], .error { color: var(--tw-danger); }

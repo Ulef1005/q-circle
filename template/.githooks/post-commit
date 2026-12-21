@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# The user-docs check after the commit (q-circle standard, Repo & checks): re-checks HEAD as a whole, so an
+# amend or --no-verify commit that drops the docs requirement is reported at commit time. Never blocks.
+# The app's own Python when it is set up, as in commit-msg.
+root=$(git rev-parse --show-toplevel)
+python=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.venv/bin/python
+[[ -x $python ]] || python=python3
+exec "$python" "$root/scripts/check_docs.py" post-commit

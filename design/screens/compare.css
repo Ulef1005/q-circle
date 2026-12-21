@@ -1,0 +1,15 @@
+
+/* compare: a table (three columns, as Basics § When it breaks); on phones each row stacks with its labels */
+.c-tab{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px;line-height:22px}
+.c-tab th,.c-tab td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:var(--qc-rule) solid var(--tw-divider-strong)}
+.c-tab thead th{font:700 13px var(--tw-font-alt);color:var(--tw-text-muted);border-bottom:var(--qc-stroke) solid var(--tw-divider-strong)}
+.c-tab tbody th{font-weight:600;width:20%}
+.c-list{margin:8px 0 14px;padding-left:22px;font-size:16px;line-height:24px}
+.c-list li{margin:0 0 6px}
+@media (max-width:600px){
+ .c-tab thead{display:none}
+ .c-tab,.c-tab tbody,.c-tab tr,.c-tab th,.c-tab td,.c-tab tbody th{display:block;width:auto}
+ .c-tab tr{padding:10px 0;border-bottom:var(--qc-rule) solid var(--tw-divider-strong)}
+ .c-tab th,.c-tab td,.c-tab tbody th{border:0;padding:2px 0}
+ .c-tab td::before{content:attr(data-l);display:block;font:700 13px var(--tw-font-alt);color:var(--tw-text-muted);margin-top:6px}
+}

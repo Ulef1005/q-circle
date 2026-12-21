@@ -1,0 +1,16 @@
+{
+  "app": "<app>",
+  "review_page": "<link>",
+  "screens": [
+    {
+      "id": "<01>",
+      "folder": "01-<screen>",
+      "screen": "<Screen>",
+      "state": "default",
+      "sizes": [390, 1440],
+      "themes": ["light", "dark"],
+      "approved": "<YYYY-MM-DD>",
+      "built": false
+    }
+  ]
+}

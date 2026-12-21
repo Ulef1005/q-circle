@@ -1,0 +1,22 @@
+# Changelog
+
+## Unreleased
+
+- The project is called q-circle, after the quality circle. New logo: a pair of compasses that draws the Q.
+- The website explains the whole way of working: new pages on a session from start to stop, the roles and how code lands, one example on the homepage, and a reading order. `scripts/build-site.py` builds it for a web host, and a workflow publishes it to GitHub Pages once the repo is public.
+- README, contribution guide, security policy, code of conduct, issue forms for bugs, enhancements and ideas, and Dependabot.
+- The scripts, hooks, skills and roles are up to date with the private repo they come from.
+- The site matches the files: What ships opens each file, and Get started shows the commands as they are.
+- An idea becomes an issue as soon as it is saved. The planning page, the roles and the site say how.
+- The app template in `template/`: a small working app with its check, its docs, its issue forms and labels, and the files that run it on your server as test and prod.
+- The q-circle standard: 24 pages in `standard/`, from the idea to the retirement of an app.
+- The skills that build an app: `app-new`, `issue-slicer`, `design-builder` with its templates, and `reviewer-chain`, and the `coder` agent.
+- The session and project skills: `start-agent`, `stop-agent`, `handoff-read`, `project-start`, `project-open` and `project-review`. `.claude/settings.json` switches the two guards on.
+- The repo check reports nothing blocking in a new repo: its very first commit needs no `Gate-Approved` line, and the scripts' own folders are no strays.
+- The roles: wiki-agent, product, architect, marketing, design and the app session, with the `ask-role` skill and its read-only advisor.
+- The wiki contract (`CLAUDE.md`) and the wiki, ready to fill, with the empty shape of every page.
+- The scripts: settings in `q-circle.toml`, keys from an environment variable, a file or a password manager, the GitHub App wrapper, the coder and reviewer chains (Claude, and OpenCode with OpenRouter), session worktrees, handoffs, the two guards and the repo check, with their tests.
+- The gate runs the scripts' tests and reads your own list of private names from outside the repo.
+- The repo's gate: `scripts/check.sh` runs the required files, the private-detail search, the design tokens, the frame check and a secret scan; the check workflow runs it on every pull request marked ready and every push to main.
+- The website: homepage with the build board, Basics, The loop (follow one issue), Get started, How it came about, What ships and Labels, q-circle and superpowers, Research and personas, How design works, The q-circle standard, Testing and Run your app.
+- The design system: tokens, components, icons, the approved frames and the q-circle-design skill.

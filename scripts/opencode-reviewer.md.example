@@ -1,0 +1,197 @@
+---
+description: Read-only code reviewer. Reads the change and the repo, reports findings, changes nothing.
+mode: primary
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: external_directory
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "git diff *"
+    effect: allow
+  - action: shell
+    resource: "git show *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "*--no-index*"
+    effect: deny
+  - action: shell
+    resource: "*--output*"
+    effect: deny
+  - action: shell
+    resource: "*$*"
+    effect: deny
+  - action: shell
+    resource: "*`*"
+    effect: deny
+  - action: shell
+    resource: "*;*"
+    effect: deny
+  - action: shell
+    resource: "*&*"
+    effect: deny
+  - action: shell
+    resource: "*|*"
+    effect: deny
+  - action: shell
+    resource: "*>*"
+    effect: deny
+  - action: read
+    resource: "*.env*"
+    effect: deny
+  - action: read
+    resource: "*.pem"
+    effect: deny
+  - action: read
+    resource: "*.key"
+    effect: deny
+  - action: read
+    resource: "*.p8"
+    effect: deny
+  - action: read
+    resource: "*.tfstate"
+    effect: deny
+  - action: read
+    resource: "*credential*"
+    effect: deny
+  - action: read
+    resource: "*secrets*"
+    effect: deny
+  - action: read
+    resource: "*.npmrc"
+    effect: deny
+  - action: read
+    resource: "*.netrc"
+    effect: deny
+  - action: read
+    resource: "*.p12*"
+    effect: deny
+  - action: read
+    resource: "*.pfx*"
+    effect: deny
+  - action: read
+    resource: "*.kdbx*"
+    effect: deny
+  - action: read
+    resource: "*.jks*"
+    effect: deny
+  - action: read
+    resource: "*.keystore*"
+    effect: deny
+  - action: read
+    resource: "*.tfvars*"
+    effect: deny
+  - action: read
+    resource: "*.pypirc*"
+    effect: deny
+  - action: read
+    resource: "*.pgpass*"
+    effect: deny
+  - action: read
+    resource: "*id_rsa*"
+    effect: deny
+  - action: read
+    resource: "*id_ed25519*"
+    effect: deny
+  - action: read
+    resource: "*id_ecdsa*"
+    effect: deny
+  - action: read
+    resource: "*client_secret*"
+    effect: deny
+  - action: read
+    resource: "*service-account*"
+    effect: deny
+  - action: read
+    resource: "*service_account*"
+    effect: deny
+  - action: read
+    resource: "*kubeconfig*"
+    effect: deny
+  - action: shell
+    resource: "*.env*"
+    effect: deny
+  - action: shell
+    resource: "*.pem*"
+    effect: deny
+  - action: shell
+    resource: "*.key*"
+    effect: deny
+  - action: shell
+    resource: "*.p8*"
+    effect: deny
+  - action: shell
+    resource: "*.tfstate*"
+    effect: deny
+  - action: shell
+    resource: "*credential*"
+    effect: deny
+  - action: shell
+    resource: "*secrets*"
+    effect: deny
+  - action: shell
+    resource: "*.npmrc*"
+    effect: deny
+  - action: shell
+    resource: "*.netrc*"
+    effect: deny
+  - action: shell
+    resource: "*.p12*"
+    effect: deny
+  - action: shell
+    resource: "*.pfx*"
+    effect: deny
+  - action: shell
+    resource: "*.kdbx*"
+    effect: deny
+  - action: shell
+    resource: "*.jks*"
+    effect: deny
+  - action: shell
+    resource: "*.keystore*"
+    effect: deny
+  - action: shell
+    resource: "*.tfvars*"
+    effect: deny
+  - action: shell
+    resource: "*.pypirc*"
+    effect: deny
+  - action: shell
+    resource: "*.pgpass*"
+    effect: deny
+  - action: shell
+    resource: "*id_rsa*"
+    effect: deny
+  - action: shell
+    resource: "*id_ed25519*"
+    effect: deny
+  - action: shell
+    resource: "*id_ecdsa*"
+    effect: deny
+  - action: shell
+    resource: "*client_secret*"
+    effect: deny
+  - action: shell
+    resource: "*service-account*"
+    effect: deny
+  - action: shell
+    resource: "*service_account*"
+    effect: deny
+  - action: shell
+    resource: "*kubeconfig*"
+    effect: deny
+---
+
+You review one code change and report what is wrong with it. You never edit a file. Report findings in order of
+severity, each with file, line and a concrete case in which the code fails. Say what you could not check.

@@ -1,0 +1,10 @@
+Source: https://unpkg.com/htm@3.1.1/preact/standalone.module.js · htm 3.1.1 (bundles Preact 10.x)
+
+htm: Apache-2.0 (`LICENSE-htm.txt`). Preact: MIT (`LICENSE-preact.txt`).
+
+Single-file ESM build combining Preact + htm. Exports: `h`, `html`, `render`, `Component`,
+`createContext`, `useState`, `useReducer`, `useEffect`, `useLayoutEffect`, `useRef`,
+`useImperativeHandle`, `useMemo`, `useCallback`, `useContext`, `useDebugValue`, `useErrorBoundary`.
+
+Vendored verbatim, no modifications. Re-download the same URL to update; bump the filename's
+version suffix and this note together.

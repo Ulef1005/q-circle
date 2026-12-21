@@ -1,0 +1,14 @@
+# gh-bot.py: per repo, the secret references for its GitHub App (no secrets here).
+# Copy this file to scripts/gh-bot.toml and list each repo explicitly.
+# app_id: a file that holds the App ID (or Client ID) and nothing else; private_key: the App's PEM private key.
+# Values use env:NAME, file:PATH, or your configured secret command (see q-circle.toml).
+
+# This repo: ideas for apps that do not exist yet are filed here.
+[bots."your-name/q-circle"]
+app_id = "file:~/.config/q-circle/gh-app-id"
+private_key = "file:~/.config/q-circle/gh-app.pem"
+
+# One block per app repo.
+[bots."your-name/reading-list"]
+app_id = "file:~/.config/q-circle/gh-app-id"
+private_key = "file:~/.config/q-circle/gh-app.pem"

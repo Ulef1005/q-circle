@@ -1,0 +1,30 @@
+
+/* CO16 command block: what to type, ink ground, one command per line, a comment line in muted ink */
+.cmd{background:var(--tw-text);color:var(--tw-bg);border:var(--qc-stroke) solid var(--tw-divider-strong);padding:14px 16px;margin:12px 0 4px;
+ font:500 15px/24px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd i{font-style:normal;opacity:.72}
+/* start: a step, its why in a bordered note */
+.s-why{border:var(--qc-rule) solid var(--tw-divider-strong);background:var(--tw-surface);padding:12px 16px;margin:4px 0 14px}
+.s-why b{display:block;margin-bottom:2px}
+.h-body h3{font-size:20px;margin:22px 0 4px}
+/* start: what you need, a detail list (CO09) with a wider term column; the App's set-up as numbered lines */
+.s-req.qc-dl{grid-template-columns:170px 1fr;margin:8px 0 14px}
+.s-req dd{display:block;font-size:16px;line-height:24px}
+.s-steps{margin:8px 0 14px;padding-left:24px;font-size:16px;line-height:24px}
+.s-steps li{margin:0 0 6px}
+.s-docs{font-size:16px;line-height:24px}
+/* start: the session cycle, four bordered cells in a row */
+.s-cycle{display:grid;grid-template-columns:repeat(4,1fr);border:var(--qc-stroke) solid var(--tw-divider-strong);background:var(--tw-surface);margin:8px 0 18px}
+.s-cycle>div{padding:12px 14px;border-right:var(--qc-rule) solid var(--tw-divider-strong)}
+.s-cycle>div:last-child{border-right:0}
+.s-cycle b{display:block;font:700 13px var(--tw-font-alt);color:var(--tw-text-muted)}
+.s-cycle code{display:inline-block;margin:4px 0 6px;font-size:14px}
+.s-cycle p{font-size:15px;line-height:21px}
+@media (max-width:600px){
+ .s-cycle{grid-template-columns:1fr 1fr}
+ .s-cycle>div:nth-child(2){border-right:0}
+ .s-cycle>div:nth-child(-n+2){border-bottom:var(--qc-rule) solid var(--tw-divider-strong)}
+ .cmd{font-size:14px;line-height:22px}
+ .s-req.qc-dl{grid-template-columns:1fr}
+ .s-req dt{border-bottom:0;padding-bottom:0}
+}
