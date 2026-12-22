@@ -238,10 +238,10 @@ ORDER = [
 
 # What was tested and what was not, once for every page that says it (homepage, Get started, What ships, the agent coach).
 VERSION = "0.5"
-TESTED = ("Tested on 22.12.2026 on one Mac, with new copies of the repo and the maintainer's GitHub account: an idea was planned and approved, the app was made from the template, and one issue was sliced, built, reviewed, merged by the bot and closed, with the result running on that Mac. Not tested: a brand-new computer, creating a new GitHub App, the design stage, a review by another model family in this run, and a release to a Linux server.")
+TESTED = ("Tested on 2026-12-22 on one Mac, with new copies of the repo and the maintainer's GitHub account: an idea was planned and approved, the app was made from the template, and one issue was sliced, built, reviewed, merged by the bot and closed, with the result running on that Mac. Not tested, among other things: a brand-new computer, creating a new GitHub App, the design stage, a review by another model family in this run, and a release to a Linux server.")
 TESTED_AGENT = TESTED.replace("your ", "the user's ")
 
-CODEX = ("tried once with Codex, on 22.12.2026. It found the skills, read the contract, gave the session brief, and made an app from the template whose check passed. "
+CODEX = ("tried once with Codex, on 2026-12-22. It found the skills, read the contract, gave the session brief, and made an app from the template whose check passed. "
          "Missing there: Claude Code's hooks, so the guards do not run, and named sessions that reach each other. The rest of the loop was not tried.")
 
 COACH = "Read all of https://ulef1005.github.io/q-circle/agent-guide.md (the full text, not a summary) and be my guide to q-circle."

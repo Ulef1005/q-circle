@@ -101,8 +101,8 @@ owner's words quoted, it counts as the owner's own.
 - **Commit named files only**, never everything that happens to be changed:
   `git commit -m "…" -- <paths>`.
 - **Bring it to main** with `python3 scripts/clearance.py consolidate <session-name>`. It checks that you changed only
-  your own files. When it answers `wait`, ask the wiki-agent. The wiki-agent itself, and the owner, use
-  `python3 scripts/session-worktree.py consolidate <session-name>`.
+  your own files. When it answers `wait`, stop and ask the wiki-agent, which looks at the change and brings it to main with
+  `python3 scripts/session-worktree.py consolidate <session-name>`. No other session runs that command.
 - **Writing to GitHub goes through the bot:** `scripts/gh-bot.py`, so nothing is written under the owner's name. Reading
   with `gh` is fine.
 - **Code is reviewed before it lands** (`scripts/reviewer-chain.py`), and it lands on a green check: by pull request in an app's

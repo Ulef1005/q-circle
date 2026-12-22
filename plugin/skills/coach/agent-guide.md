@@ -15,7 +15,7 @@
 > - Keep the words of the loop as they are written here: session, handoff, decision log, station. The website calls the
 >   person "you"; in this file they are "the user", and you are the agent guiding them.
 > - When a step fails, stop and explain what failed and why, in plain words, before trying anything else.
-> - What has been tested, and what has not: Tested on 22.12.2026 on one Mac, with new copies of the repo and the maintainer's GitHub account: an idea was planned and approved, the app was made from the template, and one issue was sliced, built, reviewed, merged by the bot and closed, with the result running on that Mac. Not tested: a brand-new computer, creating a new GitHub App, the design stage, a review by another model family in this run, and a release to a Linux server. Say so before Part 3.
+> - What has been tested, and what has not: Tested on 2026-12-22 on one Mac, with new copies of the repo and the maintainer's GitHub account: an idea was planned and approved, the app was made from the template, and one issue was sliced, built, reviewed, merged by the bot and closed, with the result running on that Mac. Not tested, among other things: a brand-new computer, creating a new GitHub App, the design stage, a review by another model family in this run, and a release to a Linux server. Say so before Part 3.
 
 q-circle is a working loop for building apps with AI agents. Agents triage, slice, build, review and ship.
 The user, the human in the loop, decides what gets built and what reaches production. The loop runs inside Claude Code;
@@ -266,7 +266,7 @@ An idea passes 20 stations in six zones, from the first note to a verified chang
   copy of prod's data or a reviewed sample; prod holds the real data, backed up and monitored. Every change goes to test
   first; the user approves it there, then the same commit is promoted to prod. Each app writes its rollback down and
   tries it once on test before its first release.
-- **Does it work with another agent?** Tried once with Codex, on 22.12.2026. It found the skills, read the contract, gave the session brief, and made an app from the template whose check passed. Missing there: Claude Code's hooks, so the guards do not run, and named sessions that reach each other. The rest of the loop was not tried.
+- **Does it work with another agent?** Tried once with Codex, on 2026-12-22. It found the skills, read the contract, gave the session brief, and made an app from the template whose check passed. Missing there: Claude Code's hooks, so the guards do not run, and named sessions that reach each other. The rest of the loop was not tried.
 - **What does it cost?** The Claude Code plan (every session and Claude review runs on it), an optional second provider,
   the hosts, and GitHub (private repos and Actions minutes). Which model does which job is set in `model-chains.toml`.
 - **What can a one-person app leave out?** Role sessions (the app session asks a role for advice instead), the

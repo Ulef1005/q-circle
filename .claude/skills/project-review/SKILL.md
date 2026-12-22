@@ -103,3 +103,6 @@ Then ask whether to put it into the project page. On a yes, write only what was 
 owner's words on the history page.
 
 Approving the plan is a separate yes. A review never moves a project from `planned` to `active`.
+
+**Bringing it to main.** Commit the changed pages by name in this session's worktree. This session is not in the session list, so
+`clearance.py` answers `wait`: tell the owner to have the wiki-agent bring the branch to main.

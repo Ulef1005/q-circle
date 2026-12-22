@@ -11,7 +11,7 @@ The first release.
 - Why only native tools, with what the research says for and against it, on the homepage.
 - `AGENTS.md` and `.agents/skills`, so Codex finds the rules and the skills. The site says what worked there and what is missing.
 - The story as a silent video of 90 seconds.
-- Get started was followed step by step with a new copy. What failed on the way is fixed. The status line says what was tested and what was not.
+- Get started was followed step by step with a new copy. The instructions that were wrong or missing on the way are corrected. The status line says what was tested and what was not.
 - `RELEASING.md`: how a release is made.
 - The contract and the skills agree on how work reaches main in this repo and in an app's repo.
 - The project is called q-circle, after the quality circle. New logo: a ring with an X in it, one stroke of it a pencil that makes the Q.
