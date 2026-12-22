@@ -123,7 +123,7 @@ def page():
             'a playground app to try every role on, and sessions you start, stop and clear.</p></div></section>')
     docs = ", ".join(f'<a class="qc-link" href="{u}">{e(t)}</a>' for t, u in DOCS)
     zero = ('<section class="h-sec"><h2>Before you start</h2><div class="h-body">'
-            '<p class="h-pre"><b>Pre-release.</b> Every file and command below is in the repo, but starting an app from it is not yet tested end to end. '
+            f'<p class="h-pre"><b>Version {HOME.VERSION}.</b> {e(HOME.TESTED)} '
             'Put your GitHub account where a command says <code>YOU</code>.</p>'
             '<p>Five things, set up once. The rest comes later, when the loop first needs it.</p>'
             + dl(REQUIRED)

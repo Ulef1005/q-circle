@@ -8,6 +8,18 @@
    "ships_as": ".claude/skills/app-new/"
   },
   {
+   "id": "coach",
+   "kind": "skill",
+   "what": "explain q-circle, answer questions about it",
+   "ships_as": ".claude/skills/coach/"
+  },
+  {
+   "id": "plugin",
+   "kind": "template",
+   "what": "the coach and the set-up as a Claude Code plugin",
+   "ships_as": "plugin/"
+  },
+  {
    "id": "start-agent",
    "kind": "skill",
    "what": "open an app or role session",

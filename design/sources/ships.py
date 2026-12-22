@@ -19,6 +19,7 @@ e = S.e
 GROUPS = [  # (anchor, heading, lead, [(id, name, what it does)]); FILES has the file of each id
     ("skills", "Skills", "Instructions a session loads when the task needs them. You start most of them by name.", [
         ("app-new", "/app-new", "Plans a new app with you. After your yes it makes the app's files from the template, runs their check, sets up its repo and files its milestones."),
+        ("coach", "/coach", "Explains q-circle to you or anybody else: the idea, the reasons and every file, one part at a time, and answers questions."),
         ("start-agent", "/start-agent", "Starts a session: reads the rules and the session's handoff, with its age and the commits since, and prints a short brief."),
         ("stop-agent", "/stop-agent", "Stops a session: writes the handoff, commits and pushes, and passes the repo's gate."),
         ("ask-role", "ask-role", "Asks a role, such as product or marketing, for advice as a read-only subagent and records your decision in its log."),
@@ -45,6 +46,7 @@ GROUPS = [  # (anchor, heading, lead, [(id, name, what it does)]); FILES has the
         ("app-template", "App template", "A new app's repo: folders, the gate, the CI check, the runbook and the design folder."),
         ("issue-templates", "Issue templates", "Idea, enhancement and bug, each asking for what triage needs: the thought itself, the use case, or the steps to reproduce."),
         ("label-set", "Label set", "The labels below, created in every app repo by its set-up script."),
+        ("plugin", "Claude Code plugin", "One command adds the coach and the set-up to Claude Code, before you copy the repo."),
     ]),
     ("rules", "Rules", "What every session reads before it works.", [
         ("contract", "CLAUDE.md", "The contract: what each page is for, who decides, how a session starts and stops."),
@@ -54,12 +56,12 @@ GROUPS = [  # (anchor, heading, lead, [(id, name, what it does)]); FILES has the
 ]
 
 FILES = {  # item id -> its file or folder in the repo
-    **{i: f".claude/skills/{i}/SKILL.md" for i in ("app-new", "start-agent", "stop-agent", "ask-role", "issue-slicer", "design-builder",
+    **{i: f".claude/skills/{i}/SKILL.md" for i in ("app-new", "coach", "start-agent", "stop-agent", "ask-role", "issue-slicer", "design-builder",
                                                    "reviewer-chain", "handoff-read", "project-start", "project-open", "project-review")},
     "coder-chain": "scripts/coder-chain.py", "reviewer-chain-py": "scripts/reviewer-chain.py", "model-chains": "scripts/model-chains.toml",
     "gh-bot": "scripts/gh-bot.py", "check": "template/scripts/check.sh", "promote": "template/deploy/promote.sh",
     "refresh-test": "template/deploy/refresh-test-data.sh", "guards": ".claude/settings.json", "helpers": "scripts/README.md",
-    "app-template": "template/README.md", "issue-templates": "template/.github/ISSUE_TEMPLATE", "label-set": "template/.github/labels.json",
+    "app-template": "template/README.md", "issue-templates": "template/.github/ISSUE_TEMPLATE", "label-set": "template/.github/labels.json", "plugin": "plugin/README.md",
     "contract": "CLAUDE.md", "standard": "standard/README.md", "wiki": "wiki/index.md",
 }
 ROLE_FILE = lambda n: f"roles/{n.lower().replace(' ', '-')}.md"
@@ -156,7 +158,7 @@ def page():
     hero = ('<section class="h-hero"><div class="h-say"><h1>What ships</h1></div><div class="h-pitch">'
             '<p class="lead">Everything q-circle brings, and the stations of the loop that use each part. All plain files: '
             'skills and roles in markdown, scripts in Python and shell.</p>'
-            '<p class="h-pre"><b>Pre-release.</b> The files are in the repo, and each name opens its file. Starting an app from them is not yet tested end to end.</p></div></section>')
+            f'<p class="h-pre"><b>Version {HOME.VERSION}.</b> Each name opens its file. {e(HOME.TESTED)}</p></div></section>')
     body = "".join(group(*g) for g in GROUPS)
     roles = ('<section class="h-sec" id="k-roles"><h2>Roles</h2><div class="h-body"><p>One page per role: its job, its start prompt and its model. '
              'A role runs as its own session or as an advisor you ask.</p><dl class="qc-dl k-list">'

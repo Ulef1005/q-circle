@@ -60,7 +60,9 @@ The check must show no error. Never type `written:` or `base:` yourself.
    `python3 scripts/clearance.py consolidate <session-name>`, which brings your files to main and pushes them. If it
    answers `wait`, ask the wiki-agent.
 
-   The wiki-agent works on main itself. It looks at `git log origin/main..main` first and pushes only its own commits.
+   The wiki-agent is not in the session list, so it syncs the same way and then runs
+   `python3 scripts/session-worktree.py consolidate wiki-agent`. When main itself holds commits that are not pushed, it looks at
+   `git log origin/main..main` first and pushes only its own.
 4. In an app's repo: push your branches. Work that is not finished stays on its branch, and the handoff names it.
 
 The next session reads the handoff from GitHub. Until it is on main there, it does not exist.

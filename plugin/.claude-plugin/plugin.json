@@ -1,0 +1,11 @@
+{
+  "name": "q-circle",
+  "version": "0.5.0",
+  "description": "An agentic software factory built only from your coding agent's own tools: the coach explains it, the set-up makes your own copy.",
+  "homepage": "https://ulef1005.github.io/q-circle/",
+  "repository": "https://github.com/Ulef1005/q-circle",
+  "license": "MIT",
+  "author": {
+    "name": "q-circle"
+  }
+}

@@ -76,6 +76,7 @@ STEPS = [
      "Write it all down so it runs for anyone: the skills, the scripts, the roles and this site.",
      "q-circle"),
 ]
+ICON_PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="margin-right:8px"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>'
 STILL = len(STEPS) - 1   # the still frame shows the finished toolkit
 
 CSS = """
@@ -96,6 +97,7 @@ CSS = """
 .y-intro{padding:28px 24px 8px}
 .y-intro h1{font-size:var(--tw-fs-display);line-height:var(--tw-lh-display);margin-bottom:12px}
 .y-intro p{font-size:18px;line-height:27px;max-width:62ch}
+.y-vid{margin-top:14px}
 .y-bar{display:none}
 .y-step{margin:0 24px;padding:28px 0 28px 16px;border-left:var(--qc-stroke) solid var(--tw-divider);min-height:52vh}
 .y-step.on{border-left-color:var(--tw-accent)}
@@ -186,7 +188,8 @@ def next_btn(i):
 def page(cur):
     intro = ('<div class="y-intro"><div class="kick">How it came about</div><h1>Fourteen problems, fourteen fixes</h1>'
              '<p>Get a coffee. Building with AI agents goes well for about a day, then the problems start, always in the same order. '
-             'Here they are, each with the piece that fixed it. Scroll, and your toolkit fills up. The last piece is q-circle.</p></div>')
+             'Here they are, each with the piece that fixed it. Scroll, and your toolkit fills up. The last piece is q-circle.</p>'
+             f'<p class="y-vid"><a class="qc-btn" href="site:story.mp4">{ICON_PLAY}Watch it: 90 seconds, no sound</a></p></div>')
     nxt = ('<section class="y-next" id="next"><div class="kick">Problem 15</div><h2>What\u2019s next? We have no idea</h2>'
            '<p>Every piece in your toolkit came from a problem nobody saw coming. The next one is already out there, '
            'probably in your first week. Help us find it: share the problem you ran into, or the piece you would add.</p>'
@@ -201,11 +204,11 @@ def page(cur):
 def doc(theme, W, Hh, pre, still):
     still_attr = ' data-still="1"' if still else ''
     cur = STILL if still else 0
-    return (f'<!DOCTYPE html><html lang="en" class="tw-{theme}"{still_attr}><head><meta charset="utf-8">'
+    return H.page_links((f'<!DOCTYPE html><html lang="en" class="tw-{theme}"{still_attr}><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width"><meta name="frame-size" content="{W} {Hh}"><title>How it came about · q-circle</title>'
             f'<link rel="stylesheet" href="{pre}tokens/tokens.css"><link rel="stylesheet" href="{pre}tokens/q-circle-tokens.css">'
             f'<link rel="stylesheet" href="{pre}components/components.css"><link rel="stylesheet" href="{pre}screens/screens.css">'
-            f'<link rel="stylesheet" href="{pre}screens/story.css"></head><body>{page(cur)}<script>{JS}</script></body></html>')
+            f'<link rel="stylesheet" href="{pre}screens/story.css"></head><body>{page(cur)}<script>{JS}</script></body></html>'), pre)
 
 
 def site_links(h):

@@ -35,10 +35,14 @@ CSS = """
 /* home: hero */
 .h-intro{padding:20px 16px;border-bottom:var(--qc-stroke) solid var(--tw-divider-strong)}
 .h-intro p{font-size:20px;line-height:30px;max-width:72ch}
-.h-agent{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;background:var(--tw-surface-2);border-bottom:var(--qc-stroke) solid var(--tw-divider-strong)}
-.h-agent p{font-size:16px;line-height:23px;max-width:80ch}
-.h-agent .qc-btn{flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-@media (max-width:600px){.h-agent{flex-direction:column;align-items:flex-start}}
+/* home: the agent coach, right under the claim */
+.h-coach{display:grid;grid-template-columns:var(--qc-split) 1fr;border-bottom:var(--qc-stroke) solid var(--tw-divider-strong);background:color-mix(in srgb,var(--tw-accent) 14%,var(--tw-surface))}
+.h-coach>div{padding:28px 24px;min-width:0}
+.h-coach>div:first-child{padding-left:16px;border-right:var(--qc-stroke) solid var(--tw-divider-strong)}
+.h-coach h2{font-size:32px;line-height:38px;text-wrap:balance}
+.h-coach p{font-size:18px;line-height:27px;max-width:62ch}
+.h-coach .say{display:block;margin:16px 0;padding:12px 14px;border:var(--qc-stroke) solid var(--tw-divider-strong);background:var(--tw-bg);font:15px/23px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all}
+@media (max-width:600px){.h-coach{grid-template-columns:1fr}.h-coach>div{padding:20px 16px}.h-coach>div:first-child{border-right:0;padding-bottom:0}.h-coach h2{font-size:26px;line-height:32px}}
 .h-hero{display:grid;grid-template-columns:var(--qc-split) 1fr;border-bottom:var(--qc-stroke) solid var(--tw-divider-strong)}
 .h-say{padding:32px 16px;border-right:var(--qc-stroke) solid var(--tw-divider-strong)}
 .h-say h1{font-size:var(--tw-fs-display);line-height:var(--tw-lh-display);margin-bottom:16px;text-wrap:balance}
@@ -232,6 +236,34 @@ ORDER = [
     ("How code lands", "Drafting, review, the check, test and production", "landing.html"),
 ]
 
+# What was tested and what was not, once for every page that says it (homepage, Get started, What ships, the agent coach).
+VERSION = "0.5"
+TESTED = ("Tested on 22.12.2026 on one Mac, with new copies of the repo and the maintainer's GitHub account: an idea was planned and approved, the app was made from the template, and one issue was sliced, built, reviewed, merged by the bot and closed, with the result running on that Mac. Not tested: a brand-new computer, creating a new GitHub App, the design stage, a review by another model family in this run, and a release to a Linux server.")
+TESTED_AGENT = TESTED.replace("your ", "the user's ")
+
+CODEX = ("tried once with Codex, on 22.12.2026. It found the skills, read the contract, gave the session brief, and made an app from the template whose check passed. "
+         "Missing there: Claude Code's hooks, so the guards do not run, and named sessions that reach each other. The rest of the loop was not tried.")
+
+COACH = "Read all of https://ulef1005.github.io/q-circle/agent-guide.md (the full text, not a summary) and be my guide to q-circle."
+
+NATIVE = [
+    ("New features on day one.", "When your agent gets a new feature or a new model, you use it the same day. No framework in between has to support it first."),
+    ("Fewer tokens.", "A framework sends its own prompts and tool descriptions along, and you pay for them. Here a session loads the rules and the skill it needs. "
+                      "How much that saves has not been measured for q-circle."),
+    ("Room for stronger models.", "Steps written around the limits of an older model hold a newer one back. Everything here is a text file, so you can delete a rule the day it is no longer needed."),
+]
+
+RESEARCH = [  # (finding, detail, link text, address): numbers as in the abstracts, read 2026-12-22
+    ("A lighter harness won with frontier models.", "Freehand gives the model a shell, a memory and a meter, and lets it decide the rest. It beat the agents' own harnesses, Claude Code's included, "
+     "in all 11 settings: by 5.1 points on average, at 45% lower cost. With weaker models the heavier harness won.", "Freehand, December 2026", "https://arxiv.org/abs/2612.02442"),
+    ("Elaborate harnesses brought no advantage.", "On machine learning tasks, with the same frontier model and the same time, they did no better than one session of a minimal coding agent.",
+     "How much of a harness, September 2026", "https://arxiv.org/abs/2609.40303"),
+    ("Old scaffolding goes stale.", "Anthropic's engineers write that every component in a harness encodes an assumption about what the model can't do on its own, and that these assumptions go stale as models improve.",
+     "Harness design, Anthropic", "https://www.anthropic.com/engineering/harness-design-long-running-apps"),
+    ("Not every study agrees.", "Across seven models and three harnesses, no harness led consistently, and swapping it changed about as many results as running the same one again.",
+     "What does a harness buy, October 2026", "https://arxiv.org/abs/2610.04433"),
+]
+
 
 def lanes_still():
     """The frame's board: the idea inbox, one column per zone, and the app with its version; what the script animates."""
@@ -250,14 +282,31 @@ def page():
     intro = ('<section class="h-intro"><p>You have more app ideas than time, and AI could build them. '
              'But how do you get from an idea to an app that works, without babysitting every step? '
              '<b>q-circle is the framework for that:</b> you bring the ideas and the decisions, agents do the rest.</p></section>')
-    agent = ('<div class="h-agent"><p><b>Can\'t be bothered to read everything?</b> Show this file to your agent. '
-             'It takes you through the whole process, one step at a time, and answers your questions on the way.</p>'
-             '<a class="qc-btn" href="#">agent-guide.md</a></div>')
+    agent = ('<section class="h-coach" id="coach"><div><h2>Point your agent here</h2></div><div>'
+             '<p><b>Want to understand q-circle, or ask about it directly?</b> Give your agent this line. It becomes your guide: '
+             'it takes you through the whole repo, the ideas behind it and the way of working, and answers your questions.</p>'
+             f'<code class="say" id="coach-say">{e(COACH)}</code>'
+             '<div class="h-act"><button class="qc-btn primary" type="button" id="coach-copy" aria-live="polite">Copy the line</button>'
+             '<a class="qc-btn" href="site:agent-guide.md">Open the guide</a></div></div></section>')
+    native = (
+        '<section class="h-sec" id="native"><h2>Why only native tools</h2><div class="h-body">'
+        '<p>q-circle puts no framework between you and your agent. It uses what Claude Code already has: '
+        'a rules file, skills, subagents, hooks and sessions.</p>'
+        '<ol class="h-rows">' + "".join(f"<li><b>{i:02d}</b><div><strong>{e(a)}</strong>{e(b)}</div></li>" for i, (a, b) in enumerate(NATIVE, 1))
+        + '</ol><h3 style="margin-top:24px">What the research says</h3>'
+        '<p>A harness is everything around the model: its prompts, its tools and its fixed steps. '
+        'Several studies from 2026 find that the strongest models do as well or better with less of it.</p>'
+        '<ol class="h-rows">' + "".join(
+            f'<li><b>{i:02d}</b><div><strong>{e(a)}</strong>{e(b)} <a class="qc-link" href="{u}">{e(n)}</a></div></li>'
+            for i, (a, b, n, u) in enumerate(RESEARCH, 1))
+        + '</ol><p style="margin-top:14px">None of these studies tested q-circle, and most are preprints. We take one rule from them: '
+        'say who decides and what must be checked, and leave the how to the model.</p></div></section>')
     hero = (
         '<section class="h-hero"><div class="h-say"><h1>Ideas in. Apps out.</h1></div>'
         '<div class="h-pitch"><p class="lead">An agentic software factory built only from your coding agent\'s own tools. Today that agent is Claude Code. '
         'Agents plan, build, review and ship. You decide what gets built and what goes live.</p>'
         '<div class="h-act"><a class="qc-btn primary" href="#">See the loop</a><a class="qc-btn" href="#">Get started</a></div></div></section>'
+        + agent +
         f'<section class="h-run"><div class="lanes"><div class="lanes-h"><h2>Let\'s build a reading list app with q-circle</h2><span class="muted">Ideas come in on the left, every issue is worked on and checked at its own pace, and every shipped issue raises the app\'s version</span></div>'
         f'<div id="lanes" aria-live="off">{lanes_still()}</div>'
         f'<div class="h-count"><b id="shipped">{SHIPPED}</b><span>issues shipped in this example</span></div></div></section>')
@@ -304,7 +353,7 @@ def page():
     start = (
         '<section class="h-sec"><h2>Get started</h2><div class="h-body">'
         '<p>Read the loop station by station, then start your first app from the template.</p>'
-        '<p class="h-pre"><b>Pre-release.</b> The template, its skills and its commands are in the repo. Starting an app from it is not yet tested end to end.</p>'
+        f'<p class="h-pre"><b>Version {VERSION}.</b> {e(TESTED)}</p>'
         '<div class="h-start"><a class="qc-btn primary" href="#">See the loop</a><a class="qc-btn" href="#">Get started</a></div>'
         '<p style="margin-top:16px;font-size:16px">Free to use: MIT for code, CC BY 4.0 for text.</p></div></section>')
     need = (
@@ -315,13 +364,14 @@ def page():
         '<li><b>02</b><div><strong>This repo, with its wiki.</strong>The wiki, ready to fill, the skills, the gate and review scripts, the role pages and the app template.</div></li>'
         '<li><b>03</b><div><strong>A GitHub account and your own GitHub App.</strong>Issues, labels and pull requests carry the state of every change; the App is the bot your sessions act as.</div></li>'
         '<li><b>04</b><div><strong>git, gh and Python 3.</strong>On your computer. Get started has the install lines.</div></li>'
-        '</ol><p style="font-size:16px;color:var(--tw-text-2);margin-top:14px">Other model providers are optional extra steps in the review chain; without one, each review waits for your yes.</p></div></section>')
+        '</ol><p style="font-size:16px;color:var(--tw-text-2);margin-top:14px">Other model providers are optional extra steps in the review chain; without one, each review waits for your yes.</p>'
+        f'<p style="font-size:16px;color:var(--tw-text-2);margin-top:14px"><b>Other agents:</b> {e(CODEX)}</p></div></section>')
     story = (
         '<section class="h-sec"><h2>How it came about</h2><div class="h-body">'
         f'<p>Nobody plans a loop of {len(S.ST)} stations. It grew one problem at a time: chats that forget, agents that tidy up for good, '
         'sessions that trip over each other. Fourteen problems, fourteen fixes.</p>'
         '<div class="h-start"><a class="qc-btn" href="#">Read the story</a></div></div></section>')
-    return site_top(None) + hero + intro + agent + example + problem + loop + human + made + order + need + story + start
+    return site_top(None) + hero + intro + example + problem + loop + human + made + native + order + need + story + start
 
 
 REPO_URL = "https://github.com/Ulef1005/q-circle"
@@ -384,7 +434,7 @@ def menu_link(h):
 
 
 MAP_LINKS = {"The basics": "basics.html", "A session, start to stop": "session.html", "Roles": "roles.html", "The loop": "loop.html", "Stations": "loop.html#s1", "How code lands": "landing.html", "Research and personas": "research.html", "How design works": "design.html", "Get started": "start.html",
-             "Agent guide": "agent-guide.md", "How it came about": "story.html",
+             "Agent coach": "agent-guide.md", "How it came about": "story.html",
              "The q-circle standard": "standard.html", "Testing": "testing.html", "Run your app": "run.html", "What ships": "ships.html", "Labels": "labels.html", "q-circle and superpowers": "compare.html"}
 
 
@@ -429,7 +479,6 @@ def site_links(h):
     h = swap(h, '<a class="qc-tab" href="#">Basics</a>', '<a class="qc-tab" href="basics.html">Basics</a>')
     h = swap(h, '<a class="qc-btn" href="#">Read the story</a>', '<a class="qc-btn" href="story.html">Read the story</a>')
     h = swap(h, '<a class="qc-tab" href="#">Get started</a>', '<a class="qc-tab" href="start.html">Get started</a>')
-    h = swap(h, '<a class="qc-btn" href="#">agent-guide.md</a>', '<a class="qc-btn" href="agent-guide.md" download>agent-guide.md</a>')
     h = swap(h, '<a class="qc-btn" href="#">Get started</a>', '<a class="qc-btn" href="start.html">Get started</a>')
     first = [next(i for i, x in enumerate(S.ST) if x["z"] == z) for z in range(len(S.ZONES))]
     holes = h.count('<a class="qc-row" href="#">')
@@ -442,6 +491,13 @@ def site_links(h):
     return menu_link(h)
 
 
+COPY_JS = """document.getElementById('coach-copy').addEventListener('click',async ev=>{
+ const b=ev.currentTarget,code=document.getElementById('coach-say');
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied';}
+ catch{getSelection().selectAllChildren(code);b.textContent='Selected, now copy it';}
+ setTimeout(()=>b.textContent='Copy the line',2500);});"""
+
+
 def doc(theme, W, H, pre, still):
     still_attr = ' data-still="1"' if still else ''  # no backslash in the f-string: runs on Python 3.8+
     js = JS % {"who": json.dumps(WHO), "work": json.dumps(WORK), "done": json.dumps(DONE), "fail": json.dumps(FAIL), "decide": DECIDE, "lanes": json.dumps(LANES), "shipped": SHIPPED}
@@ -449,7 +505,7 @@ def doc(theme, W, H, pre, still):
             f'<meta name="viewport" content="width=device-width"><meta name="frame-size" content="{W} {H}"><title>q-circle</title>'
             f'<link rel="stylesheet" href="{pre}tokens/tokens.css"><link rel="stylesheet" href="{pre}tokens/q-circle-tokens.css">'
             f'<link rel="stylesheet" href="{pre}components/components.css"><link rel="stylesheet" href="{pre}screens/screens.css" data-flat="screens.css">'
-            f'<link rel="stylesheet" href="{pre}screens/home.css"></head><body>{page()}<script>{js}</script></body></html>', pre)
+            f'<link rel="stylesheet" href="{pre}screens/home.css"></head><body>{page()}<script>{COPY_JS}</script><script>{js}</script></body></html>', pre)
 
 
 def main(out, design):
@@ -466,6 +522,8 @@ def main(out, design):
         (design.resolve().parent / "site" / "index.html").write_text(site_links(doc("light", 1280, 900, "../design/", False)))
         import guide
         (design.resolve().parent / "site" / "agent-guide.md").write_text(guide.text())
+        if (coach := design.resolve().parent / "plugin" / "skills" / "coach").is_dir():   # the plugin carries its own copy
+            (coach / "agent-guide.md").write_text(guide.text())
         (design.resolve().parent / "site" / "map.html").write_text(site_map_page())
         return
     for sub in ("tokens", "fonts", "components"):

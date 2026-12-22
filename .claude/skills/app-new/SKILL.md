@@ -53,13 +53,14 @@ Only when the owner has approved the plan. Write the words and the date on the p
    `scripts/check.sh` must pass. If it does not, the template is broken: say so, and do not repair the new app.
 4. **Create the repo.** The bot cannot do this, so it needs the owner's login. Ask first, then run
    `gh repo create <owner>/<app> --private`.
-5. **The first commit.** Write into the first paragraph of the README what the app does. `git add` and `git commit` with the names of
-   the files and folders (`ls -A` shows them; not `.git` and `.venv`). Then push to the new repo. This is the app's only commit that
+5. **The first commit.** Write into the first paragraph of the README what the app does. `git add <names>`, then
+   `git commit -m "<message>" -- <names>`, with the names of the files and folders (`ls -A` shows them; not `.git` and `.venv`). Then push to the new repo. This is the app's only commit that
    goes to main without a pull request.
 6. **Let the bot in.** The owner adds the new repo to the GitHub App: GitHub, Settings, Applications, the App, Configure. Add a
    block for the repo to `scripts/gh-bot.toml`, like the one in the example file. It says where the key is, and never holds it. Try it: `python3 scripts/gh-bot.py --repo <owner>/<app> -- issue list`.
 7. **Labels and settings.** In the app's folder, run `scripts/github-setup.sh --repo <owner>/<app>`. It uses the owner's login, so
-   ask first. `--dry-run` shows what it would do.
+   ask first. If your copy of q-circle is not in a folder named `q-circle` beside the app, put `GH_BOT=<your copy>/scripts/gh-bot.py`
+   in front. `--dry-run` shows what it would do.
 8. **Tell q-circle about it:**
    - `scripts/repo-registry.toml`: the app block of the example file, with every line adapted
    - `scripts/session-roster.toml`: the session `<app>`, and one for each role that gets its own. The example file shows both
