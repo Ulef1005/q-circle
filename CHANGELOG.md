@@ -4,6 +4,7 @@
 
 - A question template and a pull request template, and CONTRIBUTING says what happens with a first pull request.
 - A social preview for the repo.
+- The homepage calls q-circle a way of working, no longer a framework.
 - The test standard names all five gate files.
 
 ## 0.5.0 (2026-12-22)
