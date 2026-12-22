@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A question template and a pull request template, and CONTRIBUTING says what happens with a first pull request.
+- A social preview for the repo.
+- The test standard names all five gate files.
+
 ## 0.5.0 (2026-12-22)
 
 The first release.
