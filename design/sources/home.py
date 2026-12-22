@@ -281,7 +281,7 @@ def lanes_still():
 def page():
     intro = ('<section class="h-intro"><p>You have more app ideas than time, and AI could build them. '
              'But how do you get from an idea to an app that works, without babysitting every step? '
-             '<b>q-circle is the framework for that:</b> you bring the ideas and the decisions, agents do the rest.</p></section>')
+             '<b>q-circle is the way of working for that:</b> you bring the ideas and the decisions, agents do the rest.</p></section>')
     agent = ('<section class="h-coach" id="coach"><div><h2>Point your agent here</h2></div><div>'
              '<p><b>Want to understand q-circle, or ask about it directly?</b> Give your agent this line. It becomes your guide: '
              'it takes you through the whole repo, the ideas behind it and the way of working, and answers your questions.</p>'
