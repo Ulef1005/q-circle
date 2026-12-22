@@ -1,35 +1,35 @@
-"""The q-circle logo: a pair of compasses drawing a ring. Needle in the centre, pencil leg out through the ring: a Q.
+"""The q-circle logo: a ring with a solid X in it. One stroke of the X is a pencil that runs on through the ring: the tail of the Q.
 
 python3 logo.py <out>   writes <out>/mark-<id>.svg, frames <out>/L<n>-<screen>-<width>.html, and prints contrasts.
 python3 logo.py files <design>   writes the committed files in <design>/logo/.
 glyph() is the one place the shape is drawn; icons.py, screens.py and components.py take it from here.
 """
-import math, pathlib, shutil, sys
+import pathlib, shutil, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import directions as d  # noqa: E402
 
 ORANGE = {"clay": "#C2541B", "bot": "#E2692A"}
+WOOD = "#E9BB8C"                                             # the sharpened cone of the pencil
+
+
+def _stroke(a, b, width, colour, end=None, flip=False, c=44):
+    """A straight piece on the diagonal through (c, c), from a to b (distance from there, down right; flip: down left).
+    end: the width at b, for a tapered piece."""
+    k, end = 2 ** -0.5, width if end is None else end
+    pts = [(t * k - o * k, t * k + o * k) for t, o in ((a, -width / 2), (b, -end / 2), (b, end / 2), (a, width / 2))]
+    return '<path d="M' + "L".join(f"{c - x if flip else c + x:.1f} {c + y:.1f}" for x, y in pts) + f'Z" fill="{colour}"/>'
 
 
 def glyph(ring, leg, small=False):
-    """The mark's paths in a 96 box. ring: colour of ring, needle leg and hinge; leg: colour of the pencil leg.
-    small (for 16-23 px): heavier strokes, no handle, no hinge pin, a blunt pencil leg."""
-    hx, hy, cx, cy, tx, ty = 54, 20, 44, 52, 88, 92          # hinge, ring centre (needle point), pencil point
-    out = f'<circle cx="{cx}" cy="{cy}" r="33" fill="none" stroke="{ring}" stroke-width="{12 if small else 9}"/>'
-    n, tip = (9, 3) if small else (5, 1)
-    out += f'<path d="M{hx - n} {hy}L{hx + n - 1} {hy}L{cx + tip} {cy + 4}L{cx - tip} {cy + 4}Z" fill="{ring}"/>'
+    """The mark's paths in a 96 box. ring: colour of the ring and the lead; leg: colour of the X, whose long stroke is
+    a pencil and the Q's tail. small (for 16-23 px): heavier strokes, and the point is lead only."""
     if small:
-        return (out + f'<path d="M{hx} {hy}L{tx} {ty}" stroke="{leg}" stroke-width="13"/>'
-                f'<circle cx="{hx}" cy="{hy}" r="10" fill="{ring}"/>')
-    length = math.hypot(tx - hx, ty - hy)
-    ux, uy = (tx - hx) / length, (ty - hy) / length
-    px, py = -uy * 5, ux * 5                                  # half the leg's width, across it
-    bx, by = tx - ux * 11, ty - uy * 11                       # where the point starts
-    pts = [(hx + px, hy + py), (hx - px, hy - py), (bx - px, by - py), (tx, ty), (bx + px, by + py)]
-    out += '<path d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + f'Z" fill="{leg}"/>'
-    return (out + f'<rect x="{hx - 4}" y="2" width="8" height="12" fill="{ring}"/>'
-            f'<circle cx="{hx}" cy="{hy}" r="9" fill="{ring}"/><circle cx="{hx}" cy="{hy}" r="3" fill="{leg}"/>')
+        return (f'<circle cx="43" cy="43" r="35" fill="none" stroke="{ring}" stroke-width="12"/>'
+                + _stroke(-23, 23, 13, leg, flip=True, c=43) + _stroke(-23, 53, 14, leg, c=43) + _stroke(53, 70, 14, ring, 2, c=43))
+    return (f'<circle cx="44" cy="44" r="35" fill="none" stroke="{ring}" stroke-width="9"/>'
+            + _stroke(-25.5, 25.5, 11, leg, flip=True) + _stroke(-25.5, 50, 12, leg)
+            + _stroke(50, 62, 12, WOOD, 5.4) + _stroke(62, 69, 5.4, ring, 0))
 
 
 def chimney(ink, ring, size=None):
@@ -42,7 +42,7 @@ def chimney(ink, ring, size=None):
 
 
 def mark(frame, x, ground=None, uid="m", size=None, small=False):
-    """The mark as one SVG. frame: ring colour, x: pencil leg colour, ground: tile colour or None."""
+    """The mark as one SVG. frame: ring colour, x: colour of the X, ground: tile colour or None."""
     tile = f'<rect width="96" height="96" fill="{ground}"/>' if ground else ""
     sz = f' width="{size}" height="{size}"' if size else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"{sz} role="img" aria-label="q-circle">'
@@ -56,7 +56,7 @@ L = {
            lambda uid, s=None: mark(WHITE, WHITE, O, uid, s), lambda uid, s=None: mark(WHITE, WHITE, O, uid, s)),
     "L2": ("Orange mark", "The same mark drawn in orange on paper, no tile; white on the black zone bars. Lighter in the top bar; the avatar stays the tile.",
            lambda uid, s=None: mark(O, O, None, uid, s), lambda uid, s=None: mark(WHITE, WHITE, None, uid, s)),
-    "L3": ("Ink ring, clay pencil leg", "The ring in ink, only the pencil leg in clay: the leg carries the colour, matching the slab list's black strokes.",
+    "L3": ("Ink ring, clay X", "The ring in ink, only the X in clay: the X carries the colour, matching the slab list's black strokes.",
            lambda uid, s=None: mark(INK, O, None, uid, s), lambda uid, s=None: mark(WHITE, O, None, uid, s)),
 }
 

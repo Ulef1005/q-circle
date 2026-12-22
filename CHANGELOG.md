@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The project is called q-circle, after the quality circle. New logo: a pair of compasses that draws the Q.
+- The project is called q-circle, after the quality circle. New logo: a ring with an X in it, one stroke of it a pencil that makes the Q.
 - The website explains the whole way of working: new pages on a session from start to stop, the roles and how code lands, one example on the homepage, and a reading order. `scripts/build-site.py` builds it for a web host, and a workflow publishes it to GitHub Pages once the repo is public.
 - README, contribution guide, security policy, code of conduct, issue forms for bugs, enhancements and ideas, and Dependabot.
 - The scripts, hooks, skills and roles are up to date with the private repo they come from.
