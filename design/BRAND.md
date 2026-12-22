@@ -14,6 +14,8 @@ The mark is a ring with a solid X in it, and it is the letter Q. The ring is wha
 
 Files: [logo/](logo/README.md). Below 24 px the small mark is used (`logo/mark-small.svg`): heavier strokes and a point of lead only, filling its box. Clear space: a quarter of the mark's width on every side. Minimum size: 16 px small mark, 24 px full mark. The wordmark sits a quarter mark-width from the mark, centred on it. Never recolour the mark, put it on field blue, stretch it, turn it, give it a shadow, or cut the X loose from its tail (then it reads as a magnifying glass).
 
+**Social preview:** [social/preview.png](social/preview.png), 1280 × 640, the picture shown when someone shares the repo's link. Built by `sources/social.py`; upload it by hand in the repo's Settings.
+
 **Second motif:** a factory chimney that blows a smoke ring (`logo.chimney`). It appears on the 404 page and nowhere else, and never beside the mark.
 
 **SUCCESS:** Say (one idea: check the work, go round again), Unify (one mark for site, icon and favicon), Simplify (a ring and an X that is a pencil).
