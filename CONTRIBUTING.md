@@ -10,7 +10,7 @@ Open an [issue](https://github.com/Ulef1005/q-circle/issues/new/choose):
 - **Bug:** what happened, what you expected, the steps, and your system.
 - **Enhancement:** describe the job, not only the feature: *"When ___, I want to ___, so I can ___."*
 
-The most useful report of all: you followed [Get started](site/start.html), and a step did not work.
+The most useful report of all: you followed [Get started](https://ulef1005.github.io/q-circle/start.html), and a step did not work.
 
 Never put personal data, keys or host names in an issue. Security problems go through [SECURITY.md](SECURITY.md).
 
