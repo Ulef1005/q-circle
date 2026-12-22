@@ -28,4 +28,5 @@ Generators for q-circle's design review rounds. Rounds are rebuilt from here, ne
 
 Fonts are self-hosted in `design/fonts/`.
 - `guide.py`: `site/agent-guide.md`, the agent coach anybody can point their agent at, with a copy in `plugin/`; written by `home.py`, stations from `stations.json`.
+- `social.py <design> [--png]`: the repo's social preview, `social/preview.html` and the picture `social/preview.png`.
 - `frames_check.py [repo]`: rebuilds every frame, icon, component preview and site page in a temporary copy and compares them byte for byte with the committed files; CI runs it on every PR. A difference means: rebuild, or take the change to a review round.

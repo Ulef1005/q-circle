@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>q-circle: social preview</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="../tokens/q-circle-tokens.css">
+<style>
+@font-face{font-family:"Radio Canada";src:url(../fonts/radio-canada-latin-wght-normal.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Radio Canada Big";src:url(../fonts/radio-canada-big-latin-wght-normal.woff2) format("woff2");font-weight:400 700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:640px;background:var(--tw-bg);color:var(--tw-text);font-family:"Radio Canada",sans-serif;display:grid;grid-template:1fr 92px/38% 1fr;overflow:hidden}
+.mark{background:var(--qc-zone-bg);display:grid;place-items:center}
+.say{padding:0 56px;display:flex;flex-direction:column;justify-content:center}
+h1,.claim,li{font-family:"Radio Canada Big",sans-serif;font-weight:700}
+h1{font-size:56px;line-height:1}
+.claim{font-size:92px;line-height:.98;letter-spacing:-.02em;margin:26px 0 28px}
+.line{font-size:32px;line-height:1.3;font-weight:600;color:var(--tw-text-2)}
+ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);list-style:none;border-top:4px solid var(--tw-divider-strong)}
+li{font-size:30px;display:grid;place-items:center;border-left:4px solid var(--tw-divider-strong);background:var(--tw-surface)}
+li:first-child{border-left:0}.you{background:var(--qc-role-you)}
+</style></head><body>
+<div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="360" height="360" role="img" aria-label="q-circle"><title>q-circle</title><circle cx="44" cy="44" r="35" fill="none" stroke="#FFFFFF" stroke-width="9"/><path d="M58.1 22.1L22.1 58.1L29.9 65.9L65.9 29.9Z" fill="#C2541B"/><path d="M30.2 21.7L83.6 75.1L75.1 83.6L21.7 30.2Z" fill="#C2541B"/><path d="M83.6 75.1L89.7 85.9L85.9 89.7L75.1 83.6Z" fill="#E9BB8C"/><path d="M89.7 85.9L92.8 92.8L92.8 92.8L85.9 89.7Z" fill="#FFFFFF"/></svg></div>
+<div class="say"><h1>q-circle</h1><p class="claim">Ideas in.<br>Apps out.</p>
+<p class="line">An agentic software factory built only from your coding agent's own tools.</p></div>
+<ol><li>Discover</li><li>Define</li><li class=you>Decide</li><li>Plan</li><li>Build</li><li>Ship</li></ol>
+</body></html>
