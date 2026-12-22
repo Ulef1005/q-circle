@@ -7,6 +7,8 @@
 
 **An agentic software factory built only from your coding agent's own tools.** Today that agent is Claude Code. Agents plan, build, review and ship your apps. You decide what gets built and what goes live.
 
+**Website:** [ulef1005.github.io/q-circle](https://ulef1005.github.io/q-circle/) explains the whole way of working, page by page.
+
 For example: you have a reading list app and want to rate the books.
 
 1. You say it: "File an idea: rate a book out of five." It becomes an issue.
@@ -21,7 +23,7 @@ One command copies q-circle into a private repo of your own:
 gh repo create q-circle --private --template Ulef1005/q-circle --clone
 ```
 
-Then follow [Get started](site/start.html), or show [agent-guide.md](site/agent-guide.md) to your agent and let it take you through.
+Then follow [Get started](https://ulef1005.github.io/q-circle/start.html), or show [agent-guide.md](site/agent-guide.md) to your agent and let it take you through.
 
 > **Status: pre-release.** The files are here. Starting an app from them has not been tested end to end yet.
 
@@ -54,7 +56,7 @@ The name comes from the quality circle: a small group that looks at its own work
 ## What you need
 
 - A Claude subscription with Claude Code
-- A GitHub account and a GitHub App of your own, which is the bot your sessions act as ([Get started](site/start.html) shows how)
+- A GitHub account and a GitHub App of your own, which is the bot your sessions act as ([Get started](https://ulef1005.github.io/q-circle/start.html) shows how)
 - git, gh, gitleaks and Python 3.11 or later (3.13 for an app from the template), on macOS or Linux (on Windows: WSL)
 
 A second model provider is optional. Without one, no other model family can review Claude's code, so those reviews wait for you.
