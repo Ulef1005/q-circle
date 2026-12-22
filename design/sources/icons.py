@@ -3,7 +3,7 @@
 python3 icons.py <out> [chromium-executable]
   writes <out>/app-icon/<cand>/ (icon PNGs 120-1024, maskable 192/512, favicon.svg/16/32, splash light/dark, manifest.json)
   and review frames <out>/R-<sheet>-<width>.html (shoot them with shoot.py).
-Candidates: I1 paper ground, I2 ink ground. Both carry the mark from logo.py (ink or white ring, clay pencil leg).
+Candidates: I1 paper ground, I2 ink ground. Both carry the mark from logo.py (ink or white ring, clay X).
 """
 import json, pathlib, shutil, sys
 
@@ -80,14 +80,14 @@ def sheet_mark(w):
     small = "".join(f'<figure>{svg(None, INK, 1.0, small=s < 24, size=s)}<br>{s}{" small" if s < 24 else ""}</figure>' for s in (16, 20, 24, 32, 48))
     full16 = f'<figure>{svg(None, INK, size=16)}<br>16 full mark</figure>'
     lock = f'<div class="cs"><div class="lk">{svg(None, INK, size=48)}q-circle</div></div>'
-    bad = [("Recoloured leg", svg(None, INK, size=56).replace(O, "#2B3FB5"), ""),
+    bad = [("Recoloured X", svg(None, INK, size=56).replace(O, "#2B3FB5"), ""),
            ("On field blue", svg(None, WHITE, size=56), "background:#2B3FB5"),
            ("Stretched", svg(None, INK, size=56).replace('width="56" height="56"', 'width="84" height="44" preserveAspectRatio="none"'), ""),
            ("Shadow", svg(None, INK, size=56), "filter:drop-shadow(5px 5px 0 #111)"),
            ("Tilted", svg(None, INK, size=56), "transform:rotate(-12deg)")]
     mis = "".join(f'<figure><div class="b"><span style="{st};display:inline-flex">{s}</span></div>✕ {n}</figure>' for n, s, st in bad)
     body = (top() + '<div class="sheet">'
-            '<h2>Small sizes</h2><p>Below 24 px the handle and the hinge pin drop out and the strokes get heavier, so the ring and its pencil leg still read. From 24 px on, the full mark.</p>'
+            '<h2>Small sizes</h2><p>Below 24 px the strokes get heavier and the point is lead only, so the ring and its X still read. From 24 px on, the full mark.</p>'
             f'<div class="row">{full16}{small}</div>'
             '<h2>Clear space and minimum size</h2><p>Clear space: a quarter of the mark\'s width on every side (the hatched area). Minimum size: 16 px with the small mark, 24 px with the full mark. The wordmark sits a quarter mark-width from the mark, centred on it.</p>'
             f'{lock}'

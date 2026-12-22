@@ -10,17 +10,17 @@ Not yet approved (step 7).
 
 ## 1. Logo
 
-The mark is a pair of compasses that draws a circle and is the letter Q. The ring is what the loop is: a small group that looks at its own work and makes it better, the quality circle the project is named after. The needle stands in the centre, as you do. The clay pencil leg crosses the ring and is the tail of the Q, because the work happens at the edge. Ring and needle are ink, the pencil leg clay orange (#C2541B); on ink grounds ring and needle turn white and the leg stays clay. It stands beside the wordmark "q-circle" in Radio Canada Big bold, always lower case with the hyphen.
+The mark is a ring with a solid X in it, and it is the letter Q. The ring is what the loop is: a small group that looks at its own work and makes it better, the quality circle the project is named after. The X is the cross you make on a list when a thing has been checked. One of its strokes is a pencil that runs on through the ring and is the tail of the Q: a checked piece of work starts the next round. The ring is ink, the X clay orange (#C2541B), the pencil's cone wood (#E9BB8C) and its lead ink; on ink grounds ring and lead turn white and the rest stays. It stands beside the wordmark "q-circle" in Radio Canada Big bold, always lower case with the hyphen.
 
-Files: [logo/](logo/README.md). Below 24 px the small mark is used (`logo/mark-small.svg`): heavier strokes, filling its box. Clear space: a quarter of the mark's width on every side. Minimum size: 16 px small mark, 24 px full mark. The wordmark sits a quarter mark-width from the mark, centred on it. Never recolour the mark, put it on field blue, stretch it, turn it, give it a shadow or stand it upright (upright it reads as a person in a wheelchair).
+Files: [logo/](logo/README.md). Below 24 px the small mark is used (`logo/mark-small.svg`): heavier strokes and a point of lead only, filling its box. Clear space: a quarter of the mark's width on every side. Minimum size: 16 px small mark, 24 px full mark. The wordmark sits a quarter mark-width from the mark, centred on it. Never recolour the mark, put it on field blue, stretch it, turn it, give it a shadow, or cut the X loose from its tail (then it reads as a magnifying glass).
 
 **Second motif:** a factory chimney that blows a smoke ring (`logo.chimney`). It appears on the 404 page and nowhere else, and never beside the mark.
 
-**SUCCESS:** Say (one idea: draw the circle, check the work), Unify (one mark for site, icon and favicon), Simplify (three shapes, two colours).
+**SUCCESS:** Say (one idea: check the work, go round again), Unify (one mark for site, icon and favicon), Simplify (a ring and an X that is a pencil).
 
 ## 2. App logo
 
-The app icon is the mark with white ring and needle and the clay leg on ink, so it stands out on a home screen. Icons 120 to 1024, maskable 192 and 512 inside the safe zone, favicon (small mark at 16, full mark at 32), splash light and dark with mark and wordmark centred, and the manifest snippet: [app-icon/](app-icon/README.md).
+The app icon is the mark with a white ring and the clay X on ink, so it stands out on a home screen. Icons 120 to 1024, maskable 192 and 512 inside the safe zone, favicon (small mark at 16, full mark at 32), splash light and dark with mark and wordmark centred, and the manifest snippet: [app-icon/](app-icon/README.md).
 
 **SUCCESS:** Say (a Q at every size), Unify (one mark, the ground changes), Check (clay on ink 4.1:1).
 
@@ -32,7 +32,7 @@ Tokens: the neutral base copy `tokens/tokens.css` (never edited, pinned by `sour
 - Field blue #2B3FB5 (dark #3346C8 fill, #9AA7FF text): selected, active tab, primary button, links, focus. Never anything else.
 - Status fills with ink text in both themes: cyan #6CC9DD new, yellow #F5C518 gap, green #A8D08D closed. Red #B3261E only for errors.
 - Roles: magenta #EE6FDA is the maintainer's alone; product cyan, marketing lilac, architect green, wiki-agent yellow, design peach #F4A77A (round 5), automation grey. Done states in the build lanes and the issue card take the success green, not ink (round 7).
-- Logo: ring and needle `--qc-logo-ring` (ink, white on dark), pencil leg `--qc-logo-leg` clay #C2541B.
+- Logo: ring `--qc-logo-ring` (ink, white on dark), X `--qc-logo-leg` clay #C2541B.
 
 The maintainer: "Approve (Recommended)" (step 5); overrides: "Accept (Recommended)".
 
