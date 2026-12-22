@@ -1,11 +1,12 @@
 # Contributing to q-circle
 
-One person maintains q-circle in spare time. This page says what helps most and what to expect.
+Contributions are welcome, from a one-word fix to a step that did not work for you. One person maintains q-circle in spare time, so an answer can take a few days. This page says what helps most and what to expect.
 
 ## Ideas, bugs and questions
 
 Open an [issue](https://github.com/Ulef1005/q-circle/issues/new/choose):
 
+- **Question:** anything that is unclear. If it is unclear to you, the page needs a better sentence.
 - **Idea:** one sentence is enough.
 - **Bug:** what happened, what you expected, the steps, and your system.
 - **Enhancement:** describe the job, not only the feature: *"When ___, I want to ___, so I can ___."*
@@ -36,7 +37,7 @@ python3 -m venv .venv
 PYTHON=.venv/bin/python bash scripts/check.sh
 ```
 
-`scripts/check.sh` is the gate, the same on your computer and on GitHub. It takes a few minutes. Work in a clone, not in the q-circle repo you use for your own apps.
+`scripts/check.sh` is the gate, the same on your computer and on GitHub. It takes a few minutes. On a first pull request, the maintainer starts the check on GitHub by hand. Work in a clone, not in the q-circle repo you use for your own apps.
 
 **The website** is generated. Change the source in `design/sources/`, never a file in `site/`. Then run that page's generator, for example `python3 design/sources/session.py design/screens design`. The gate compares every page with its source.
 
