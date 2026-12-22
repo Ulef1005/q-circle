@@ -13,7 +13,7 @@ markdown-exec==1.13.0
 mkdocstrings==1.0.8
 mkdocstrings-python==2.0.11
 griffelib==2.4.1
-deepmerge==3.0.1
+deepmerge==4.0.1
 Jinja2==3.1.6
 Markdown==3.11.2
 MarkupSafe==3.0.4
