@@ -11,6 +11,7 @@ Generators for q-circle's design review rounds. Rounds are rebuilt from here, ne
 - `basics.py <out> <design>`: the Basics page (frame 12 and `site/basics.html`).
 - `start.py <out> <design>`: the Get started page (frame 13 and `site/start.html`).
 - `story.py <out> <design>`: How it came about (frame 14 and `site/story.html`).
+- `video.py`: the story as a silent video, `site/story.mp4`; run by hand, needs Playwright and ffmpeg.
 - `compare.py <out> <design>`: q-circle and superpowers (frame 15 and `site/compare.html`).
 - `ships.py <out> <design>`: What ships, and the Uses row of each station (frame 16 and `site/ships.html`).
 - `labels.py <out> <design>`: Labels, a subpage of What ships (frame 17 and `site/labels.html`).
@@ -26,5 +27,5 @@ Generators for q-circle's design review rounds. Rounds are rebuilt from here, ne
 - Python 3.8 or later; Playwright for the shots, Pillow for the homepage crops in live_shots.py (skipped with a note when missing).
 
 Fonts are self-hosted in `design/fonts/`.
-- `guide.py`: `site/agent-guide.md`, the guided start a new user hands to their agent; written by `home.py`, stations from `stations.json`.
+- `guide.py`: `site/agent-guide.md`, the agent coach anybody can point their agent at, with a copy in `plugin/`; written by `home.py`, stations from `stations.json`.
 - `frames_check.py [repo]`: rebuilds every frame, icon, component preview and site page in a temporary copy and compares them byte for byte with the committed files; CI runs it on every PR. A difference means: rebuild, or take the change to a review round.

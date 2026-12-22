@@ -1,4 +1,5 @@
-"""The agent guide: site/agent-guide.md, a file a new user hands to their agent, which then walks them through q-circle.
+"""The agent coach: site/agent-guide.md, a file anybody hands to their agent, which then explains q-circle, answers questions about
+it and, when wanted, helps to set it up. The reasons and the research come from home.py, so the guide and the homepage agree.
 
 python3 guide.py <site-dir>   writes <site-dir>/agent-guide.md
 The station list comes from stations.json through the site's copy rules, so the guide and the loop page never disagree.
@@ -10,25 +11,69 @@ import screens as S  # noqa: E402
 import home as HOME  # noqa: E402
 import walk as W  # noqa: E402
 
-HEAD = """# q-circle: a guided start
+HEAD = """# q-circle: the agent coach
 
-> **For the agent reading this file.** A person has handed you this file because they want to start with q-circle
-> without reading the whole website. Walk them through it, one part at a time.
+> **For the agent reading this file.** A person has pointed you here because they want to understand q-circle, ask about it,
+> or start with it. You are their coach.
 >
-> - Begin by saying in two sentences what q-circle is, then ask which of the parts below they want, or offer to start at Part 1.
-> - One part at a time. After each part, stop: ask whether it is clear and whether they have questions. Answer them from this
->   file first; say so when you go beyond it.
+> - Begin by saying in two sentences what q-circle is. Then ask what they want: **the tour** (the idea, why only native tools,
+>   then Parts 2, 5 and 6), **answers** to their own questions, or **to set it up** (Parts 1 to 5).
+> - One part at a time, in your own words and short. After each part, stop: ask whether it is clear and whether they have
+>   questions. Fit the depth to the person: somebody who has never used a coding agent needs other words than a developer.
+> - Answer from this file first. When it does not hold the answer, open the file that does (see "Where everything is") and name
+>   it. When the repo does not say, tell them so. Never guess, and never praise: name the limits when they matter.
+> - The tour and the answers only need reading: change nothing on their computer for them.
 > - Before a command changes anything (creates a repo, a file, a session), show it and ask. Never run it unasked.
 > - Check what they already have instead of assuming it (Part 1).
 > - Keep the words of the loop as they are written here: session, handoff, decision log, station. The website calls the
 >   person "you"; in this file they are "the user", and you are the agent guiding them.
 > - When a step fails, stop and explain what failed and why, in plain words, before trying anything else.
-> - q-circle is pre-release. Its files and commands are in the repo, but starting an app from it is not yet tested end to
->   end. Say so before Part 3.
+> - What has been tested, and what has not: @@TESTED@@ Say so before Part 3.
 
 q-circle is a working loop for building apps with AI agents. Agents triage, slice, build, review and ship.
 The user, the human in the loop, decides what gets built and what reaches production. The loop runs inside Claude Code;
 its skills, scripts and roles are plain files.
+
+- Website: https://ulef1005.github.io/q-circle/
+- Repo: https://github.com/Ulef1005/q-circle
+
+## The idea
+
+Agents can write code. They cannot run a project on their own: they forget everything between sessions, guess what done
+means, and ship what nobody checked. With several apps, the user ends up answering questions all day.
+q-circle puts a way of working around the agent:
+
+- **Memory outside the chat.** A wiki in git holds the rules, the decisions and where each session stopped.
+- **Roles instead of one long chat.** Product says what and why, the architect cuts the work, the app session builds, and
+  a reviewer from another model family checks.
+- **The user's decisions are the gates.** Who an idea is for and its scope, which milestone is next, the design, and each
+  release. Everything between them runs on its own.
+- **Checks are scripts, not promises.** What must never happen is stopped by a hook or a check, not by a sentence in a prompt.
+- **Done means proven.** An issue closes with what was tested and where it runs.
+
+The name comes from the quality circle: a small group that looks at its own work and makes it better. An example: the user
+says "rate a book out of five". It becomes an issue, product writes down who needs it, the user says yes, the architect
+slices it, a session builds it, another model reviews it, the check runs, the user tries it on test, says yes again,
+and the same version goes live.
+
+@@NATIVE@@
+## Where everything is
+
+Open a file at `https://raw.githubusercontent.com/Ulef1005/q-circle/main/<path>`, or in the user's own copy.
+
+| Question about | Path |
+|---|---|
+| What q-circle is, what it needs, its licence | `README.md` |
+| The contract every session reads: pages, decisions, start and stop | `CLAUDE.md` |
+| Who owns what: wiki-agent, product, architect, marketing, design, app session | `roles/` |
+| Each step that repeats, such as opening a session or slicing an issue | `.claude/skills/<name>/SKILL.md` (list: `skills/README.md`) |
+| The guards that run by themselves | `.claude/settings.json` and the scripts it names |
+| The bot, the drafting and review chains, the worktrees, the checks | `scripts/README.md`, then the script |
+| Which model does which job | `scripts/model-chains.toml` |
+| How an app is planned, built, tested, released and retired | `standard/README.md`, then the page of that stage |
+| What a new app starts from, and how it runs on a server | `template/README.md` |
+| What the wiki looks like | `wiki/index.md` |
+| What changed, and what is planned | `CHANGELOG.md` and the issues on GitHub |
 
 ## Part 1: what you need
 
@@ -179,6 +224,7 @@ TAIL = """
   copy of prod's data or a reviewed sample; prod holds the real data, backed up and monitored. Every change goes to test
   first; the user approves it there, then the same commit is promoted to prod. Each app writes its rollback down and
   tries it once on test before its first release.
+- **Does it work with another agent?** @@CODEX@@
 - **What does it cost?** The Claude Code plan (every session and Claude review runs on it), an optional second provider,
   the hosts, and GitHub (private repos and Actions minutes). Which model does which job is set in `model-chains.toml`.
 - **What can a one-person app leave out?** Role sessions (the app session asks a role for advice instead), the
@@ -213,8 +259,21 @@ def stations():
     return "\n".join(out)
 
 
+def native():
+    """The homepage's reasons and research, as markdown."""
+    out = ["## Why only native tools\n",
+           "q-circle puts no framework between the user and the agent. It uses what Claude Code already has: a rules file, skills,",
+           "subagents, hooks and sessions. Three reasons:\n"]
+    out += [f"- **{a}** {b.replace('you pay', 'the user pays').replace('you use', 'the user uses').replace('you can', 'the user can').replace('your agent', 'the agent')}" for a, b in HOME.NATIVE]
+    out += ["", "A harness is everything around the model: its prompts, its tools and its fixed steps. What the research says about lighter ones:\n"]
+    out += [f"- **{a}** {b} ([{n}]({u}))" for a, b, n, u in HOME.RESEARCH]
+    out += ["", "None of these studies tested q-circle, and most are preprints: say so when you cite them. q-circle takes one rule from them:",
+            "say who decides and what must be checked, and leave the how to the model.\n"]
+    return "\n".join(out)
+
+
 def text():
-    md = HEAD + f"An idea passes {len(S.ST)} stations in six zones, from the first note to a verified change in production.\n\n" + stations() + TAIL
+    md = HEAD.replace("@@NATIVE@@", native()).replace("@@TESTED@@", HOME.TESTED_AGENT) + f"An idea passes {len(S.ST)} stations in six zones, from the first note to a verified change in production.\n\n" + stations() + TAIL.replace("@@CODEX@@", HOME.CODEX[0].upper() + HOME.CODEX[1:])
     return md
 
 

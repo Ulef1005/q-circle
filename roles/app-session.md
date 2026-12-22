@@ -53,7 +53,9 @@ No variation and no decision log of its own: the owner's decisions go on the iss
 ## One Issue, from Start to End
 
 1. Take the next issue in the milestone that is `sliced` and that nothing blocks. Set `in-progress`.
-2. Write the code and its tests in a worktree of your own. `scripts/coder-chain.py` can draft it.
+2. Write the code and its tests in a worktree of your own: `git worktree add ../_worktrees/<app>-issue-<n> -b issue-<n> origin/main` in
+   the app's folder. `scripts/coder-chain.py` can draft it. From there, call this repo's scripts by their full path. The app's
+   `scripts/check.sh` leaves the tests to GitHub; `APP_LOCAL_TESTS=1` runs them on your computer too.
 3. Run the repo's check.
 4. Have it reviewed (`scripts/reviewer-chain.py`). Check each finding against the code before you act on it.
 5. Change the docs in the same pull request.

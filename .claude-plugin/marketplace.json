@@ -1,0 +1,14 @@
+{
+  "name": "q-circle",
+  "description": "q-circle for Claude Code: the coach and the set-up.",
+  "owner": {
+    "name": "q-circle"
+  },
+  "plugins": [
+    {
+      "name": "q-circle",
+      "source": "./plugin",
+      "description": "The coach explains q-circle and answers questions about it; the set-up makes your own copy of it."
+    }
+  ]
+}

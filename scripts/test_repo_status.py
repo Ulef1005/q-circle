@@ -1,5 +1,6 @@
 """Tests for repo-status.py's gate-trailer check: a commit that changes a gate file needs
 `Gate-Approved:`, counted from the commit that put the GATE TABLE into scripts/check.sh. Throwaway repos only."""
+import os
 import importlib.util
 import subprocess
 import sys
@@ -15,8 +16,9 @@ _spec.loader.exec_module(RS)
 
 
 def g(repo, *a, author="t"):
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_AUTHOR_", "GIT_COMMITTER_"))}   # they beat -c
     subprocess.run(["git", "-c", "user.email=t@t", "-c", f"user.name={author}", *a], cwd=repo, check=True,
-                   capture_output=True, text=True)
+                   capture_output=True, text=True, env=env)
 
 
 def commit(repo, path, text, msg, author="t"):

@@ -17,19 +17,31 @@ For example: you have a reading list app and want to rate the books.
 4. A session builds it. One model drafts, another reviews, the repo's check runs, and your bot merges.
 5. You try it on test. **You say yes**, and the same version goes live.
 
-One command copies q-circle into a private repo of your own:
+## Start here
+
+**Curious?** Point your agent at the coach. It takes you through the whole repo and the ideas behind it, and answers your questions:
+
+> Read all of https://ulef1005.github.io/q-circle/agent-guide.md (the full text, not a summary) and be my guide to q-circle.
+
+**In Claude Code**, one command installs the coach and the set-up. Then type `/q-circle:coach` or `/q-circle:setup`. It needs Claude Code 2.1.292 or later:
+
+```bash
+claude plugin install q-circle --marketplace Ulef1005/q-circle
+```
+
+**By hand**, one command copies q-circle into a private repo of your own:
 
 ```bash
 gh repo create q-circle --private --template Ulef1005/q-circle --clone
 ```
 
-Then follow [Get started](https://ulef1005.github.io/q-circle/start.html), or show [agent-guide.md](site/agent-guide.md) to your agent and let it take you through.
+Then follow [Get started](https://ulef1005.github.io/q-circle/start.html).
 
-> **Status: pre-release.** The files are here. Starting an app from them has not been tested end to end yet.
+> **Status: version 0.5.** Tested on 2026-12-22 on one Mac, with new copies of the repo and the maintainer's GitHub account: an idea was planned and approved, the app was made from the template, and one issue was sliced, built, reviewed, merged by the bot and closed, with the result running on that Mac. Not tested, among other things: a brand-new computer, creating a new GitHub App, the design stage, a review by another model family in this run, and a release to a Linux server.
 
 ## What it is made of
 
-Text files and Python scripts in a git repo. There is no server to run and no framework to install. Every part is something Claude Code already knows: a rules file, skills, subagents, hooks and sessions, with GitHub for the state of the work.
+Text files and Python scripts in a git repo. There is no server to run and no framework to install. Every part is something Claude Code already knows: a rules file, skills, subagents, hooks and sessions, with GitHub for the state of the work. [Why only native tools, and what the research says](https://ulef1005.github.io/q-circle/#native).
 
 | Folder | Holds |
 |---|---|
@@ -40,6 +52,7 @@ Text files and Python scripts in a git repo. There is no server to run and no fr
 | [`scripts/`](scripts/) | The tools: the bot, the drafting and review chains, the guards and the checks |
 | [`standard/`](standard/) | The rules an app follows from the idea to its retirement |
 | [`template/`](template/) | The small working app that a new app starts from |
+| [`plugin/`](plugin/) | The coach and the set-up as a Claude Code plugin |
 | [`site/`](site/) | The website that explains all of it |
 
 ## The loop
@@ -61,7 +74,7 @@ The name comes from the quality circle: a small group that looks at its own work
 
 A second model provider is optional. Without one, no other model family can review Claude's code, so those reviews wait for you.
 
-q-circle is built to be portable to other agents. So far it has only been used with Claude Code.
+q-circle is built to be portable to other agents. The daily work runs on Claude Code. Codex was tried once, on 2026-12-22: it reads the contract ([AGENTS.md](AGENTS.md)) and the skills, and made an app from the template whose check passed. Claude Code's hooks and named sessions are missing there.
 
 ## Help and contributions
 

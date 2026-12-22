@@ -1,22 +1,84 @@
-# q-circle: a guided start
+# q-circle: the agent coach
 
-> **For the agent reading this file.** A person has handed you this file because they want to start with q-circle
-> without reading the whole website. Walk them through it, one part at a time.
+> **For the agent reading this file.** A person has pointed you here because they want to understand q-circle, ask about it,
+> or start with it. You are their coach.
 >
-> - Begin by saying in two sentences what q-circle is, then ask which of the parts below they want, or offer to start at Part 1.
-> - One part at a time. After each part, stop: ask whether it is clear and whether they have questions. Answer them from this
->   file first; say so when you go beyond it.
+> - Begin by saying in two sentences what q-circle is. Then ask what they want: **the tour** (the idea, why only native tools,
+>   then Parts 2, 5 and 6), **answers** to their own questions, or **to set it up** (Parts 1 to 5).
+> - One part at a time, in your own words and short. After each part, stop: ask whether it is clear and whether they have
+>   questions. Fit the depth to the person: somebody who has never used a coding agent needs other words than a developer.
+> - Answer from this file first. When it does not hold the answer, open the file that does (see "Where everything is") and name
+>   it. When the repo does not say, tell them so. Never guess, and never praise: name the limits when they matter.
+> - The tour and the answers only need reading: change nothing on their computer for them.
 > - Before a command changes anything (creates a repo, a file, a session), show it and ask. Never run it unasked.
 > - Check what they already have instead of assuming it (Part 1).
 > - Keep the words of the loop as they are written here: session, handoff, decision log, station. The website calls the
 >   person "you"; in this file they are "the user", and you are the agent guiding them.
 > - When a step fails, stop and explain what failed and why, in plain words, before trying anything else.
-> - q-circle is pre-release. Its files and commands are in the repo, but starting an app from it is not yet tested end to
->   end. Say so before Part 3.
+> - What has been tested, and what has not: Tested on 2026-12-22 on one Mac, with new copies of the repo and the maintainer's GitHub account: an idea was planned and approved, the app was made from the template, and one issue was sliced, built, reviewed, merged by the bot and closed, with the result running on that Mac. Not tested, among other things: a brand-new computer, creating a new GitHub App, the design stage, a review by another model family in this run, and a release to a Linux server. Say so before Part 3.
 
 q-circle is a working loop for building apps with AI agents. Agents triage, slice, build, review and ship.
 The user, the human in the loop, decides what gets built and what reaches production. The loop runs inside Claude Code;
 its skills, scripts and roles are plain files.
+
+- Website: https://ulef1005.github.io/q-circle/
+- Repo: https://github.com/Ulef1005/q-circle
+
+## The idea
+
+Agents can write code. They cannot run a project on their own: they forget everything between sessions, guess what done
+means, and ship what nobody checked. With several apps, the user ends up answering questions all day.
+q-circle puts a way of working around the agent:
+
+- **Memory outside the chat.** A wiki in git holds the rules, the decisions and where each session stopped.
+- **Roles instead of one long chat.** Product says what and why, the architect cuts the work, the app session builds, and
+  a reviewer from another model family checks.
+- **The user's decisions are the gates.** Who an idea is for and its scope, which milestone is next, the design, and each
+  release. Everything between them runs on its own.
+- **Checks are scripts, not promises.** What must never happen is stopped by a hook or a check, not by a sentence in a prompt.
+- **Done means proven.** An issue closes with what was tested and where it runs.
+
+The name comes from the quality circle: a small group that looks at its own work and makes it better. An example: the user
+says "rate a book out of five". It becomes an issue, product writes down who needs it, the user says yes, the architect
+slices it, a session builds it, another model reviews it, the check runs, the user tries it on test, says yes again,
+and the same version goes live.
+
+## Why only native tools
+
+q-circle puts no framework between the user and the agent. It uses what Claude Code already has: a rules file, skills,
+subagents, hooks and sessions. Three reasons:
+
+- **New features on day one.** When the agent gets a new feature or a new model, the user uses it the same day. No framework in between has to support it first.
+- **Fewer tokens.** A framework sends its own prompts and tool descriptions along, and the user pays for them. Here a session loads the rules and the skill it needs. How much that saves has not been measured for q-circle.
+- **Room for stronger models.** Steps written around the limits of an older model hold a newer one back. Everything here is a text file, so the user can delete a rule the day it is no longer needed.
+
+A harness is everything around the model: its prompts, its tools and its fixed steps. What the research says about lighter ones:
+
+- **A lighter harness won with frontier models.** Freehand gives the model a shell, a memory and a meter, and lets it decide the rest. It beat the agents' own harnesses, Claude Code's included, in all 11 settings: by 5.1 points on average, at 45% lower cost. With weaker models the heavier harness won. ([Freehand, December 2026](https://arxiv.org/abs/2612.02442))
+- **Elaborate harnesses brought no advantage.** On machine learning tasks, with the same frontier model and the same time, they did no better than one session of a minimal coding agent. ([How much of a harness, September 2026](https://arxiv.org/abs/2609.40303))
+- **Old scaffolding goes stale.** Anthropic's engineers write that every component in a harness encodes an assumption about what the model can't do on its own, and that these assumptions go stale as models improve. ([Harness design, Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps))
+- **Not every study agrees.** Across seven models and three harnesses, no harness led consistently, and swapping it changed about as many results as running the same one again. ([What does a harness buy, October 2026](https://arxiv.org/abs/2610.04433))
+
+None of these studies tested q-circle, and most are preprints: say so when you cite them. q-circle takes one rule from them:
+say who decides and what must be checked, and leave the how to the model.
+
+## Where everything is
+
+Open a file at `https://raw.githubusercontent.com/Ulef1005/q-circle/main/<path>`, or in the user's own copy.
+
+| Question about | Path |
+|---|---|
+| What q-circle is, what it needs, its licence | `README.md` |
+| The contract every session reads: pages, decisions, start and stop | `CLAUDE.md` |
+| Who owns what: wiki-agent, product, architect, marketing, design, app session | `roles/` |
+| Each step that repeats, such as opening a session or slicing an issue | `.claude/skills/<name>/SKILL.md` (list: `skills/README.md`) |
+| The guards that run by themselves | `.claude/settings.json` and the scripts it names |
+| The bot, the drafting and review chains, the worktrees, the checks | `scripts/README.md`, then the script |
+| Which model does which job | `scripts/model-chains.toml` |
+| How an app is planned, built, tested, released and retired | `standard/README.md`, then the page of that stage |
+| What a new app starts from, and how it runs on a server | `template/README.md` |
+| What the wiki looks like | `wiki/index.md` |
+| What changed, and what is planned | `CHANGELOG.md` and the issues on GitHub |
 
 ## Part 1: what you need
 
@@ -204,6 +266,7 @@ An idea passes 20 stations in six zones, from the first note to a verified chang
   copy of prod's data or a reviewed sample; prod holds the real data, backed up and monitored. Every change goes to test
   first; the user approves it there, then the same commit is promoted to prod. Each app writes its rollback down and
   tries it once on test before its first release.
+- **Does it work with another agent?** Tried once with Codex, on 2026-12-22. It found the skills, read the contract, gave the session brief, and made an app from the template whose check passed. Missing there: Claude Code's hooks, so the guards do not run, and named sessions that reach each other. The rest of the loop was not tried.
 - **What does it cost?** The Claude Code plan (every session and Claude review runs on it), an optional second provider,
   the hosts, and GitHub (private repos and Actions minutes). Which model does which job is set in `model-chains.toml`.
 - **What can a one-person app leave out?** Role sessions (the app session asks a role for advice instead), the

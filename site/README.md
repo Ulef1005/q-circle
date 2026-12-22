@@ -15,10 +15,11 @@ Every page is generated from `design/sources/`; never edit an HTML file here by 
 | `research.html`, `design.html` | Research and personas; how design works | `research.py`, `design.py` |
 | `start.html` | Get started, step by step | `start.py` |
 | `story.html` | How it came about | `story.py` |
+| `story.mp4` | The story as a silent video | `video.py`, by hand |
 | `ships.html`, `labels.html` | What ships; every label explained | `ships.py`, `labels.py` |
 | `standard.html`, `testing.html`, `run.html` | The rules an app follows | `standard.py`, `testing.py`, `run.py` |
 | `compare.html` | q-circle and superpowers | `compare.py` |
 | `404.html` | Page not found | `notfound.py` |
-| `agent-guide.md` | The guided start: show it to your agent | `guide.py` |
+| `agent-guide.md` | The agent coach: point your agent at it | `guide.py` |
 
 **Publishing.** The pages open straight from a clone. `python3 scripts/build-site.py <folder>` builds the version for a web host, and `.github/workflows/pages.yml` publishes it to GitHub Pages once the repo is public.

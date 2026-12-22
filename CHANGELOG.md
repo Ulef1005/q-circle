@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.5.0 (2026-12-22)
+
+The first release.
+
+- The agent coach: point your agent at `agent-guide.md` and it explains q-circle, shows where everything is and answers questions. It stands at the top of the homepage, and in your own copy it is the `coach` skill.
+- A Claude Code plugin with the coach and the set-up: `claude plugin install q-circle --marketplace Ulef1005/q-circle`.
+- Why only native tools, with what the research says for and against it, on the homepage.
+- `AGENTS.md` and `.agents/skills`, so Codex finds the rules and the skills. The site says what worked there and what is missing.
+- The story as a silent video of 90 seconds.
+- Get started was followed step by step with a new copy. The instructions that were wrong or missing on the way are corrected. The status line says what was tested and what was not.
+- `RELEASING.md`: how a release is made.
+- The contract and the skills agree on how work reaches main in this repo and in an app's repo.
 - The project is called q-circle, after the quality circle. New logo: a ring with an X in it, one stroke of it a pencil that makes the Q.
 - The website explains the whole way of working: new pages on a session from start to stop, the roles and how code lands, one example on the homepage, and a reading order. `scripts/build-site.py` builds it for a web host, and a workflow publishes it to GitHub Pages once the repo is public.
 - README, contribution guide, security policy, code of conduct, issue forms for bugs, enhancements and ideas, and Dependabot.

@@ -256,7 +256,7 @@ def gaps():
             f'{"<h2>Open</h2>" if n else ""}{cards}<h2>Closed</h2><ul class="done">{closed}</ul></div>')
 
 
-SITE_MAP = [("Basics", ["The basics", "A session, start to stop", "Roles"]), ("The loop", ["The loop", "Stations", "How code lands", "Research and personas", "How design works"]), ("Get started", ["Get started", "Agent guide"]),
+SITE_MAP = [("Basics", ["The basics", "A session, start to stop", "Roles"]), ("The loop", ["The loop", "Stations", "How code lands", "Research and personas", "How design works"]), ("Get started", ["Get started", "Agent coach"]),
             ("Story", ["How it came about"]), ("Reference", ["The q-circle standard", "Testing", "Run your app", "What ships", "Labels", "q-circle and superpowers"])]
 
 

@@ -5,6 +5,7 @@ The skills are in [`.claude/skills/`](../.claude/skills/), where Claude Code fin
 
 | Skill | What it does |
 |---|---|
+| `coach` | Explains q-circle and answers questions about it |
 | `start-agent` | Starts a session where the last one stopped |
 | `stop-agent` | Writes the handoff, pushes, checks that nothing is left |
 | `handoff-read` | Shows what another session left |

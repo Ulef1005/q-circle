@@ -16,6 +16,7 @@
 .y-intro{padding:28px 24px 8px}
 .y-intro h1{font-size:var(--tw-fs-display);line-height:var(--tw-lh-display);margin-bottom:12px}
 .y-intro p{font-size:18px;line-height:27px;max-width:62ch}
+.y-vid{margin-top:14px}
 .y-bar{display:none}
 .y-step{margin:0 24px;padding:28px 0 28px 16px;border-left:var(--qc-stroke) solid var(--tw-divider);min-height:52vh}
 .y-step.on{border-left-color:var(--tw-accent)}
