@@ -1,23 +1,23 @@
 -r requirements.txt
-pytest==9.1.1
-iniconfig==2.3.0
-packaging==26.3
+pytest==9.2.0
+iniconfig==2.3.1
+packaging==26.4
 pluggy==1.7.0
 Pygments==2.21.0
-httpx==0.28.1
+httpx==0.29.0
 httpcore==1.0.9
-certifi==2026.10.19
-zensical==0.1.1
-markdown-exec==1.13.0
+certifi==2026.11.20
+zensical==0.1.7
+markdown-exec==1.14.1
 # The code reference (docs/developer/code-reference.md): mkdocstrings and what it needs, MkDocs 1.6 included (only its plugin API is used)
 mkdocstrings==1.0.8
 mkdocstrings-python==2.0.11
 griffelib==2.4.1
 deepmerge==3.0.1
 Jinja2==3.1.6
-Markdown==3.11.2
+Markdown==3.11.4
 MarkupSafe==3.0.4
 pathspec==1.1.1
 pymdown-extensions==12.3
-PyYAML==6.0.3
+PyYAML==6.0.5
 tomli==2.5.0
